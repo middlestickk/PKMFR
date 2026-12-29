@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#17181e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><title>火紅手帳</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:650px;background:#17181e;color:#fff;font:16px/1.6 system-ui;padding:18px 16px 60px}header,summary,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:bold 13px monospace;letter-spacing:1px}small,footer{color:#b9bdcb;font:13px/1.6 system-ui}section{margin:20px 0;background:linear-gradient(125deg,#ac2033,#ed4733);padding:20px;border-radius:20px;position:relative;overflow:hidden}section:before{content:"";position:absolute;width:142px;height:142px;border:25px solid #ffffff22;transform:rotate(45deg);right:-43px;top:-40px}h1{margin:2px 0 10px;font-size:27px}strong{font: bold 14px monospace}progress{width:100%;accent-color:#ffdf83;height:12px;display:block;margin:12px 0}button,input,.btn{background:#30313d;color:white;border:0;font:inherit;border-radius:12px;padding:11px 14px;cursor:pointer}section button{background:white;color:#951e2d;font-weight:bold;position:relative}input[type=search]{width:100%;margin:0 0 10px}details{background:#242630;border-radius:14px;margin:9px 0;padding:0 14px;scroll-margin:12px}summary{cursor:pointer;padding:15px 0;font-weight:650}summary::-webkit-details-marker{display:none}summary b{color:#ff8874;font:700 15px monospace}summary span{flex:1}summary:after{content:'＋'}details[open]>summary:after{content:'−'}label.task{display:flex;align-items:start;padding:13px 0;border-top:1px solid #393b47;cursor:pointer}input[type=checkbox]{flex:none;width:21px;height:21px;accent-color:#6ddaba;margin:3px 12px 0 0}label:has(:checked){color:#90bdb1}aside{color:#ffdb99;padding:12px 0 18px;font-size:14px}nav{justify-content:start;flex-wrap:wrap}footer{margin-top:28px}a{color:#9be6da}#state{color:#96e7c9;letter-spacing:0}#warn{color:#ffcb73}#badges{display:flex;gap:9px;margin:16px 3px}i{background:#70162277;transform:rotate(45deg);width:15px;height:15px;border:2px solid #ffb7a8}i.on{background:#ffdc74;border-color:#fff3cf}
+</style>
+<header>◆ FIRE RED / 1.0 <span id="state">檢查離線狀態…</span></header>
+<section><strong>KANTO　/　關都冒險手帳</strong><h1 id="place"></h1><div id="badges"></div><div id="count"></div><progress id="bar"></progress><button id="go"></button></section>
+<div id="warn" role="status"></div><input type="search" id="q" placeholder="搜尋地點、道具、招式，例如 茶、Surf" aria-label="搜尋章節">
+<main></main>
+<details><summary>存檔與使用說明</summary>進度按清單計算，唔會讀取主機。建議先加到主畫面，再由圖示開啟，等到顯示可離線先開始打剔。Safari 同主畫面嘅記錄可能分開。清除網站資料或系統回收空間可能令記錄消失，記得定期備份。
+<p>匯出後將 JSON 存入「檔案」。換機或還原時揀番呢個檔。</p>
+<nav><button id="save">匯出備份</button><label class="btn">匯入備份<input hidden id="load" type="file" accept=".json,application/json"></label></nav>
+<aside>菱形代表八枚徽章。章節係建議次序，可自行跳章。選讀提示唔計入進度。</aside></details>
+<footer>非官方攻略 · Switch 2 自用版 <a href="https://bulbapedia.bulbagarden.net/wiki/FRLG_walkthrough">流程參考 ↗</a></footer>
+<script>
+const chapters=`真新鎮・大木博士|Pallet Town|向北行入草叢，跟博士返研究所，揀初始拍檔，同勁敵對戰。|沿 1 號道路向北去常青市（Viridian）。入藍色屋頂嘅 Poké Mart 代收包裹。|返真新鎮交 Oak’s Parcel，收到圖鑑同精靈球，再向北返常青市。|去勁敵屋企搵佢家姐攞 Town Map。出發前可以返屋企搵媽媽回復。
+常青森林 → 深灰市|Viridian Forest / Pewter|經常青市北面 2 號道路入森林。沿東面向北，再繞去西北出口，出森林後北上。|★打贏小剛 Brock。小拳石 Lv.12、大岩蛇 Lv.14 都怕水同草。|揀小火龍可以練到 Lv.13 學 Metal Claw，或者去 22 號道路捉猴怪 Mankey 用格鬥招。森林有機會遇到比卡超。
+月見山 → 華藍市|Mt. Moon / Cerulean|向東行 3 號道路，洞口中心補血。入洞後繞去一樓西北面落梯，再落一層。|沿地下二樓行，打贏擋路嘅研究員。兩塊化石只揀一塊，再上梯出洞。|沿 4 號道路向東去華藍市。跳落斜坡前先執埋想要嘅道具。|Helix 復活菊石獸，Dome 復活化石盔。兩者都要等到紅蓮島先可以復活。
+華藍市・船票|Cerulean / Bill / S.S. Ticket|向北打勁敵，過金珠橋，沿 24、25 號道路向東去海邊小屋。|同屋內變身嘅正輝 Bill 講嘢，等佢入機器，操作電腦，再同佢攞船票。|★打贏小霞 Misty。海星星 Lv.18、寶石海星 Lv.21，用草或電招。|由東北面被爆竊嘅屋穿過後牆，打火箭隊，沿 5 號道路南下，經地下通道去 6 號道路，再往南到枯葉市。|小霞可以提早打。唔使喺金黃市閘口等，呢度要行地下通道。
+枯葉市・聖安奴號|Vermilion / S.S. Anne / HM01 Cut|由南面碼頭上船。上樓沿走廊去船長室前打勁敵。|幫船長擦背攞 HM01 居合斬 Cut，教識隊員。離船前完成想打嘅對戰。|斬開道館前小樹。搜垃圾桶搵第一個掣，第二個喺上下左右相鄰嘅桶，錯咗要重搵。|★打贏馬志士 Lt. Surge，王牌雷超 Lv.24。用地面招，地鼠洞可以捉地鼠。|市內單車迷俱樂部聽會長講完攞 Bike Voucher，返華藍市單車店換車。
+岩山隧道 → 紫苑鎮|Rock Tunnel / Lavender / HM05 Flash|由枯葉市返華藍市，斬開東面小樹，經 9 號道路去 10 號道路嘅中心。|入岩山隧道，來回地面同地庫，依次落、上、落、上梯，最後向南出洞去紫苑鎮。|暫時跳過精靈塔。向西行 8 號道路，經地下通道去 7 號道路，再西行到彩虹市。|入隧道前建議先捉齊 10 種，經枯葉市東面地鼠洞返 2 號道路，向南斬樹入關卡搵助手攞閃光 Flash。
+彩虹市・火箭隊基地|Celadon / Tea / Silph Scope|由彩虹大廈正門入一樓，同婆婆攞茶 Tea，留畀金黃市守衛。|★斬樹入西南面道館，打贏莉佳 Erika。王牌 Lv.29，用火或飛行招。|遊戲中心打海報前嘅火箭隊，查海報開密道。由 B2F 行旋轉地板去 B3F，再落 B4F 打隊員，執起 Lift Key。|返 B2F 穿過箭嘴區，搭升降機去 B4F，打兩個守衛及坂木 Giovanni，執 Silph Scope。|想攞飛翔 Fly，可由彩虹市向西去 16 號道路，斬樹行上方通道去小屋攞 HM02。
+紫苑鎮・精靈塔|Pokémon Tower / Poké Flute|返紫苑鎮上塔，打勁敵。帶解異常狀態道具，五樓發光地帶可以回復。|六樓梯前用眼鏡識破嘎啦嘎啦幽靈，打贏佢，呢隻捉唔到。|頂樓打退火箭隊，跟富士老人返屋企，再同佢講嘢攞精靈之笛。|卡比獸戰前記得存檔。12 號同 16 號道路各有一隻。
+淺紅市・狩獵地帶|Fuchsia / Safari Zone / Surf / Strength|由紫苑鎮南下 12 號道路吹笛叫醒卡比獸，經 13、14、15 號道路去淺紅市。|入北面狩獵地帶，從中央去東區，繞上北區再去西區。沿路執金假牙 Gold Teeth，入秘密屋攞 HM03 衝浪 Surf。|去市內精靈中心東面嘅園長屋交假牙，攞 HM04 怪力 Strength。|★道館有隱形牆，望地板角位，沿右側繞入中心。打贏阿桔 Koga，雙彈瓦斯 Lv.43，建議用超能力招。|狩獵區每次 600 步，行錯可以再入。另一條路係踩單車由彩虹市經 16–18 號道路南下。
+金黃市・西爾佛公司|Saffron / Silph Co. / Card Key|帶茶行入金黃市閘口，守衛收茶後四邊通行。入中央西爾佛大樓。|上 5F 西南方踩傳送板，再踩返同一塊，向下行再轉右執 Card Key。|去 3F 中央走廊用卡開左邊門，踩入面傳送板去 7F 打勁敵，再搭另一塊去 11F。|打坂木，搵社長攞大師球 Master Ball。|★入東北面真正道館。由入口傳送後，每次揀同一列上下相對嘅傳送板，直到見到娜姿 Sabrina。胡地 Lv.43，留意高速超能力招。|7F 打完勁敵可同附近職員攞拉普拉斯。大師球得一粒，留畀最想捉嘅對象。
+紅蓮島・神秘鑰匙|Cinnabar / Pokémon Mansion / Secret Key|返真新鎮，喺屋企南面用衝浪沿 21 號水道直落紅蓮島。|入精靈屋，利用雕像掣切換鐵閘。上 2F 後搵西北樓梯去 3F，開掣後從研究員附近左邊較闊缺口跳落。|落地後沿樓梯去 B1F，切換雕像掣，探索西北房間執 Secret Key。可用離洞繩離開。|★用鑰匙入道館，答問題或打訓練員開門。打贏夏伯 Blaine，風速狗 Lv.47，水或地面招有利。|如果想直衝第八館，可以先拒絕正輝邀請。之後可以喺紅蓮島中心再搵佢。
+常青市・最後徽章|Viridian Gym / Earth Badge|返常青市北面道館，利用箭嘴地板繞到館主。遇到訓練員擋路，可以引佢行近，再繞背後。|★打贏坂木 Giovanni，最高 Lv.50。兩隻鐵甲犀牛怕水草，尼多王后可用水或超能力。|如果跟咗正輝去一島，先去二島遊戲廳，再去三島打暴走族，向西經索橋入果實森林救小女孩，返二島交隕石，再返一島中心搵正輝。
+冠軍之路|Victory Road / Indigo Plateau|帶識衝浪同怪力嘅隊員。常青市向西經 22 號道路打勁敵，再沿 23 號道路過八個徽章關卡。|1F 開怪力推石到右邊圓掣，經平台上 2F。再推石壓掣，沿平台繞去另一端上 3F。|3F 將北面石頭一路向左推到掣上。繞去東南面，將另一嚿石推落洞，跟住跳落去。|將跌落嚟嘅石向左推到掣，經打開嘅平台上落梯出洞，北上石英高原。|石推錯位可以離開該層再入。入聯盟前買足回復藥、復活藥同解除異常嘅道具，帶埋回 PP 嘅道具。
+四天王 → 冠軍|Elite Four / Champion|科拿 Lorelei：電招打白海獅、刺甲貝、呆殼獸同拉普拉斯，迷唇姐改用火招。|希巴 Bruno：兩隻大岩蛇用水或草，格鬥系用飛行或超能力。|菊子 Agatha：全隊都有毒屬性，用超能力招。耿鬼同鬼斯通有飄浮，避用地面招。|渡 Lance：暴鯉龍用電，哈克龍同快龍用冰，化石翼龍用水。快龍 Lv.60。|冠軍開場比雕用電，胡地用強力物理招，鐵甲暴龍用水或草。留低克制對方初始拍檔嘅隊員應付 Lv.63 王牌。|登錄名人堂，完成第一次通關！|揀妙蛙種子就對噴火龍，揀小火龍就對水箭龜，揀車厘龜就對妙蛙花。每場完結記得補血再入下一間房。`.split('\n').map(s=>s.split('|'))
+const $=id=>document.getElementById(id), key='fr-guide-v1', all=[], gyms=[], rows=[], main=document.querySelector('main')
+let done=new Set()
+chapters.forEach(([name,en,...tasks],n)=>{
+ const tip=tasks.pop(),d=document.createElement('details')
+ d.innerHTML='<summary><b>'+String(n+1).padStart(2,'0')+'</b><span>'+name+'</span><small></small></summary><p><small>'+en+'</small></p>'
+ const ids=tasks.map((t,j)=>{
+ let id=n+'-'+j;all.push(id);if(t.startsWith('★'))gyms.push(id)
+ d.insertAdjacentHTML('beforeend','<label class="task"><input type="checkbox" id="'+id+'">'+t+'</label>')
+ return id})
+ d.insertAdjacentHTML('beforeend','<aside>◆ 提示　'+tip+'</aside>')
+ main.append(d);rows.push({d,name,ids})
+})
+function valid(x){return Array.isArray(x)&&x.every(i=>all.includes(i))}
+try{const x=JSON.parse(localStorage.getItem(key)||'[]');if(!valid(x))throw Error();done=new Set(x)}catch{$('warn').textContent='讀取失敗，請匯入備份。'}
+function render(){
+ let next=rows.find(r=>r.ids.some(i=>!done.has(i)))
+ for(let i of all)$(i).checked=done.has(i)
+ for(let {d,ids} of rows)d.querySelector('small').textContent=ids.filter(i=>done.has(i)).length+'/'+ids.length
+ $('place').textContent=next?next.name:'已登錄名人堂！'
+ $('badges').innerHTML=gyms.map(i=>done.has(i)?'<i class="on"></i>':'<i></i>').join('')
+ $('count').textContent='徽章 '+gyms.filter(i=>done.has(i)).length+'/8　・　完成 '+done.size+'/'+all.length+'　・　'+Math.round(done.size/all.length*100)+'%'
+ $('bar').max=all.length;$('bar').value=done.size
+ $('go').textContent=next?(done.size?'繼續攻略 →':'開始冒險 →'):'重溫攻略 →'
+ $('go').onclick=()=>{$('q').value='';filter();let d=(next||rows[0]).d;d.open=true;d.scrollIntoView()}
+}
+function commit(){render();try{localStorage.setItem(key,JSON.stringify([...done]));$('warn').textContent=''}catch{$('warn').textContent='未能儲存，離開前請匯出備份。'}}
+main.onchange=e=>{let c=e.target;if(c.checked)done.add(c.id);else done.delete(c.id);commit()}
+function filter(){let q=$('q').value.trim().toLowerCase();rows.forEach(({d})=>{d.hidden=!d.textContent.toLowerCase().includes(q);d.open=!!q&&!d.hidden});$('empty').hidden=rows.some(({d})=>!d.hidden)}
+main.insertAdjacentHTML('afterend','<p id="empty" hidden>搵唔到，試下輸入較短嘅關鍵字。</p>')
+$('q').oninput=filter
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({guide:key,done:[...done]})],{type:'application/json'}));a.download='FireRed-progress.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('load').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(x.guide!==key||!valid(x.done))throw Error();if(confirm('用備份嘅 '+x.done.length+' 項記錄取代目前進度？')){done=new Set(x.done);commit()}}catch{alert('備份格式錯誤，進度未改動。')}e.target.value=''}
+render()
+async function offline(){try{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;let c=await caches.open('fr:'+new URL('./',location).href+'1');if(!await c.match('./index.html'))throw Error();$('state').textContent='● 可離線'}catch{$('state').textContent='未能確認離線 · 請連網重試'}}
+offline()
+</script></html>
