@@ -2,9 +2,9 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:650px;background:#17181e;color:#fff;font:16px/1.6 system-ui;padding:18px 16px 60px}header,summary,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:bold 13px monospace;letter-spacing:1px}small,footer{color:#b9bdcb;font:13px/1.6 system-ui}section{margin:20px 0;background:linear-gradient(125deg,#ac2033,#ed4733);padding:20px;border-radius:20px;position:relative;overflow:hidden}section:before{content:"";position:absolute;width:142px;height:142px;border:25px solid #ffffff22;transform:rotate(45deg);right:-43px;top:-40px}h1{margin:2px 0 10px;font-size:27px}strong{font: bold 14px monospace}progress{width:100%;accent-color:#ffdf83;height:12px;display:block;margin:12px 0}button,input,.btn{background:#30313d;color:white;border:0;font:inherit;border-radius:12px;padding:11px 14px;cursor:pointer}section button{background:white;color:#951e2d;font-weight:bold;position:relative}input[type=search]{width:100%;margin:0 0 10px}details{background:#242630;border-radius:14px;margin:9px 0;padding:0 14px;scroll-margin:12px}summary{cursor:pointer;padding:15px 0;font-weight:650}summary::-webkit-details-marker{display:none}summary b{color:#ff8874;font:700 15px monospace}summary span{flex:1}summary:after{content:'＋'}details[open]>summary:after{content:'−'}label.task{display:flex;align-items:start;padding:13px 0;border-top:1px solid #393b47;cursor:pointer}input[type=checkbox]{flex:none;width:21px;height:21px;accent-color:#6ddaba;margin:3px 12px 0 0}label:has(:checked){color:#90bdb1}aside{color:#ffdb99;padding:12px 0 18px;font-size:14px}nav{justify-content:start;flex-wrap:wrap}footer{margin-top:28px}a{color:#9be6da}#state{color:#96e7c9;letter-spacing:0}#warn{color:#ffcb73}#badges{display:flex;gap:9px;margin:16px 3px}i{background:#70162277;transform:rotate(45deg);width:15px;height:15px;border:2px solid #ffb7a8}i.on{background:#ffdc74;border-color:#fff3cf}
 [hidden]{display:none!important}body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}#tabs{position:fixed;bottom:0;left:0;right:0;margin:auto;max-width:650px;background:#202029;border-top:1px solid #46464e;display:flex;padding:9px 8px calc(10px + env(safe-area-inset-bottom));z-index:5;gap:4px}#tabs button{flex:1;padding:10px 0;font-weight:bold}button.active{background:#be3038;color:white}select{font:inherit;color:#fff;background:#353744;padding:9px;border-radius:9px;max-width:100%;border:none}.panel{background:#242630;padding:14px;border-radius:15px;margin:12px 0}.stack{display:grid;gap:7px}.entry{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;overflow-wrap:anywhere}.entry em{font:13px monospace;color:#ffac92}.entry small{display:block}dialog{background:#20222a;color:white;border:1px solid #484954;border-radius:18px;width:min(94%,520px);max-height:85dvh}dialog::backdrop{background:#000a}dialog header{position:sticky;top:0;background:#20222a;padding:5px 0}h2{margin:13px 0;font-size:21px}nav button{font-size:14px}figure{margin:10px 0;background:#181a20;border-radius:12px;overflow:auto;max-height:440px}svg{display:block;width:100%}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.chips span{background:#393949;padding:4px 8px;border-radius:7px;font-size:14px}details details{background:#191b23;padding:0 10px}.panel input{max-width:100%}button{touch-action:manipulation}#dexq{margin-top:12px}a{overflow-wrap:anywhere}
-canvas,figure img{width:100%;display:block}#tabs button{font-size:14px;padding-inline:0}.btn{font-size:14px}#tabs button:last-child{order:-1}#tabs button:first-child{order:-2}</style>
-<header>◆ FIRE RED / 1.2 <span id="state">檢查離線狀態…</span></header>
-<section><strong>KANTO　/　關都冒險手帳</strong><h1 id="place"></h1><div id="badges"></div><div id="count"></div><progress id="bar"></progress><button id="go"></button></section>
+canvas,figure img{width:100%;display:block}#tabs button{font-size:14px;padding-inline:0}.btn{font-size:14px}#tabs button:last-child{order:-1}#tabs button:first-child{order:-2}.geo{position:relative}.geo button{position:absolute;transform:translate(-50%,-50%);font-size:12px;padding:4px 6px;border:1px solid white;white-space:nowrap}.viewport{max-height:58vh;overscroll-behavior:contain}nav label{display:flex;align-items:center}nav input[type=checkbox]{margin:0 4px}</style>
+<header>◆ FIRE RED / 1.4 <span id="state">檢查離線狀態…</span></header>
+<section><strong>KANTO　/　關都冒險手帳 · 用作學習研究</strong><h1 id="place"></h1><div id="badges"></div><div id="count"></div><progress id="bar"></progress><button id="go"></button></section>
 <div id="warn" role="status"></div><input type="search" id="q" placeholder="搜尋地點、道具、招式，例如 茶、Surf" aria-label="搜尋章節">
 <main></main>
 <details><summary>存檔與使用說明</summary>進度按清單計算，唔會讀取主機。建議先加到主畫面，再由圖示開啟，等到顯示可離線先開始打剔。Safari 同主畫面嘅記錄可能分開。清除網站資料或系統回收空間可能令記錄消失，記得定期備份。
@@ -72,7 +72,7 @@ let oldSettings=document.querySelector('body>details')
 add(document.body,`<div id="p1" hidden><h2 id="stats"></h2><nav><select id="lang">${opts(['香港舊譯','繁體中文','English','日本語','英日並排'])}</select><select id="show">${opts(['全部','未捕獲','已捕獲','最愛'])}</select></nav><input id="dexq" type="search" placeholder="編號、中文、English、日本語"><div id="results" class="stack"></div></div>
 <div id="p2" hidden><h2>地區遇敵</h2><select id="zone"></select><p><small>同區同方式下，遇到該種嘅機率。只列關都常規野遇，等級為最低至最高。</small></p><div id="wild"></div></div>
 <div id="p3" hidden><h2>防守屬性</h2><nav><select id="one">${opts(types)}</select><select id="two">${opts(types)}</select></nav><div class="panel" id="weak"></div><small>第三世代標準屬性，未計飄浮等特性、道具及場地。</small></div>
-<div id="p4" hidden><h2>設定與備份</h2><div class="panel">版本 1.2 · 關都篇<p id="inventory"></p><button onclick="location.reload()">重新載入</button></div></div>
+<div id="p4" hidden><h2>設定與備份</h2><div class="panel">版本 1.4 · 用作學習研究 · 關都篇<p id="inventory"></p><button onclick="location.reload()">重新載入</button></div></div>
 <dialog id="info"></dialog><nav id="tabs">${tabs.map((t,i)=>'<button onclick="page('+i+')">'+t+'</button>').join('')}</nav>`)
 $('p4').append(oldSettings)
 add($('p4'),'<small>資料來源 · <a href="https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv">PokéAPI</a> ／ <a href="https://bulbapedia.bulbagarden.net/wiki/FRLG_walkthrough">Bulbapedia</a>。港譯供搜尋參考，部分有異名。進度只存本機。</small>')
@@ -122,9 +122,9 @@ rows.forEach(({d},n)=>{
  route(n,0)
 })
 const prevChange=main.onchange;main.onchange=e=>{if(all.includes(e.target.id))prevChange(e)}
-$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({guide:key,done:[...done],extra:x})],{type:'application/json'}));a.download='FireRed-12.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-$('load').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let b=JSON.parse(await f.text()),y=b.extra;if(b.guide!==key||!valid(b.done)||y&&(![0,1,2,3,4].includes(y.lang)||!['got','fav','items'].every(k=>Array.isArray(y[k])&&y[k].every(i=>Number.isInteger(i)&&i>=0&&i<=151))))throw Error();if(confirm(y?'覆蓋所有進度？':'還原 V1.0 主線？圖鑑記錄會保留。')){done=new Set(b.done);commit();if(y){x={got:y.got,fav:y.fav,team:Array.isArray(y.team)&&y.team.length===6&&y.team.every(i=>Number.isInteger(i)&&i>=0&&i<=151)?y.team:x.team,items:y.items,lang:y.lang};persist()}location.reload()}}catch{alert('備份格式錯誤')}e.target.value=''}
-async function offline(){try{let reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;let c=await caches.open('fr:'+new URL('./',location).href+'12');if(!await c.match('./index.html'))throw Error();$('state').textContent='● 可離線';reg.update().catch(()=>{})}catch{$('state').textContent='離線未確認'}}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({guide:key,done:[...done],extra:x})],{type:'application/json'}));a.download='FireRed-14.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('load').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let b=JSON.parse(await f.text()),y=b.extra;if(b.guide!==key||!valid(b.done)||y&&(![0,1,2,3,4].includes(y.lang)||!['got','fav','items'].every(k=>Array.isArray(y[k])&&y[k].every(i=>Number.isInteger(i)&&i>=0&&i<=151))))throw Error();if(confirm(y?'覆蓋所有進度？':'還原 V1.0 主線？圖鑑記錄會保留。')){done=new Set(b.done);commit();if(y){x={got:y.got,fav:y.fav,pins:Array.isArray(y.pins)?y.pins:[],team:Array.isArray(y.team)&&y.team.length===6&&y.team.every(i=>Number.isInteger(i)&&i>=0&&i<=151)?y.team:x.team,items:y.items,lang:y.lang};persist()}location.reload()}}catch{alert('備份格式錯誤')}e.target.value=''}
+async function offline(){try{let reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;let c=await caches.open('fr:'+new URL('./',location).href+'14');if(!await c.match('./index.html'))throw Error();$('state').textContent='● 可離線';reg.update().catch(()=>{})}catch{$('state').textContent='離線未確認'}}
 offline()
 const jp='マサラタウン|トキワのもり・ニビシティ|おつきみやま|ハナダシティ|クチバシティ・サントアンヌごう|イワヤマトンネル|タマムシシティ|シオンタウン・ポケモンタワー|セキチクシティ・サファリゾーン|ヤマブキシティ・シルフカンパニー|グレンタウン・ポケモンやしき|トキワシティ|チャンピオンロード|セキエイこうげん'.split('|')
 rows.forEach(({d},i)=>add(d.querySelector('p'),'<br><small>'+jp[i]+'</small>'))
@@ -199,4 +199,146 @@ rows.forEach(({d},n)=>{
 add($('p4'),'<p>每章可加入多張地圖，只存本機，不隨 JSON 匯出。請保留原圖。</p>')
 
 page(0)
+
+const offsets={"9": [5765291, 740882], "10": [6506698, 728569], "11": [7235792, 739680], "12": [7976000, 662514], "13": [8639042, 759712], "14": [9399282, 707968], "15": [10107778, 708985], "16": [10817291, 704668], "17": [11522491, 848449], "18": [12371479, 718040], "19": [13090058, 741450], "20": [13832047, 687066], "21": [14519652, 723256], "22": [15243448, 701574], "23": [15945562, 700610], "24": [16646712, 762317], "25": [17409569, 732705], "26": [18142813, 698877], "27": [18842230, 705123], "28": [19547893, 688843], "29": [20237276, 721181], "30": [20958997, 711401], "31": [21670938, 803555], "32": [22475033, 714201], "33": [23189774, 765840], "34": [23956154, 701929], "35": [24658623, 758443], "36": [25417606, 667696], "37": [26085842, 710003], "38": [26796385, 706218], "39": [27503143, 666152], "40": [28169835, 721249], "41": [28891624, 770570], "42": [29662734, 681270], "43": [30344544, 724763], "44": [31069847, 680107], "45": [31750494, 783376], "46": [32534410, 683808], "47": [33218758, 825362], "48": [34044660, 689389], "49": [34734589, 750503], "50": [35485632, 737777], "51": [36223949, 777414], "52": [37001903, 717498], "53": [37719941, 668575], "54": [38389056, 723198], "55": [39112794, 685681], "56": [39799015, 673572], "57": [40473127, 755323], "58": [41228990, 740471], "59": [41970001, 678341], "60": [42648882, 702460], "61": [43351882, 710483], "62": [44062903, 741531], "63": [44804974, 733933], "64": [45539447, 676482], "65": [46216469, 745120], "66": [46962129, 728963], "67": [47691632, 695210], "68": [48387382, 743718], "69": [49131640, 810822], "70": [49943002, 724169], "71": [50667711, 768627], "72": [51436878, 736335], "73": [52173753, 728185], "74": [52902478, 726402], "75": [53629420, 790521], "76": [54420481, 757938], "77": [55178959, 782152], "78": [55961651, 694669], "79": [56656860, 738908], "80": [57396308, 679049], "81": [58075897, 779713], "82": [58856150, 674289], "83": [59530979, 793678], "84": [60325197, 704181], "85": [61029918, 810776], "86": [61841234, 768546], "87": [62610320, 744265], "88": [63355125, 688273], "89": [64043936, 768650], "90": [64813126, 739676]};
+const atlas=[
+'9真新鎮:4 12 34 26|10道路 1:5 34 31 46|11常青市:4 11 53 41',
+'12道路 2:4 17 34 44|13常青森林:4 20 62 61|14深灰市:4 22 54 42|15小剛',
+'16道路 3:5 18 92 21|17月見山上圖:4 11 60 40|17月見山中圖:29 50 57 30|17月見山下圖:3 59 96 41|18道路 4:4 67 94 23',
+'19華藍市:36 34 61 43|20華藍道館|21勁敵|22道路 24:3 12 34 48|23道路 25:4 11 78 18|24道路 5、6',
+'25枯葉市:3 11 60 40|26聖安奴號|27船上對戰|28枯葉道館|29道路 11:4 21 81 29',
+'30道路 9:3 23 90 26|31岩山隧道 1F:3 10 65 46|31岩山隧道 B1F:33 53 65 46|32道路 8:4 72 90 28|68發電廠:36 29 62 48',
+'33彩虹市:12 48 76 45|34商店|35火箭隊基地|36基地攻略|37彩虹道館',
+'38紫苑鎮:3 18 36 38|38精靈塔下層|39精靈塔上層|40勁敵',
+'41道路 12|42道路 13|43道路 14|44道路 15|45淺紅市:2 12 65 43|46淺紅道館|47狩獵區:36 6 62 93|48狩獵區續:4 7 54 39',
+'49金黃市:4 33 61 45|50西爾佛 1–2F|51西爾佛 3–8F|52西爾佛 9–11F|53勁敵|54坂木|55金黃道館',
+'56道路 21:60 5 30 90|57紅蓮島:4 12 35 34|57精靈屋 1F:45 48 54 51|58精靈屋其餘樓層|59精靈屋攻略|60紅蓮道館|69雙子島|70雙子島攻略',
+'11常青市:4 11 53 41|61常青道館|73一島|74二島、三島|75果實森林',
+'62冠軍之路入口|63冠軍之路|64聯盟準備',
+'65科拿、希巴|66菊子、渡|67冠軍|71華藍洞窟|72通關後|76四島|77冰凍洞窟|78支線|79五島|80水之迷宮|81迷失洞穴|82五島南部|83火箭隊倉庫|84六島|85記號樹林|86六島南部|87七島|88七島北部|89七島南部|90遺跡'
+].map(s=>s.split('|').map(a=>{let [,p,t,r]=a.match(/^(\d+)([^:]+)(?::(.+))?$/);return [+p,t,r?.split(' ').map(Number)]}))
+const box=document.createElement('details');box.innerHTML='<summary>攻略書地圖 · <small id="bs">未匯入</small></summary><p>揀原裝 Guide book .pdf（先解壓 ZIP）。只讀取地圖同攻略頁，存喺呢部機。備份 JSON 唔包書頁。</p><label class="btn">選取 PDF<input hidden type="file" accept="application/pdf,.pdf" id="pdf"></label> <button id="erase">移除書頁</button><p id="msg" role="status"></p>'
+$('q').before(box)
+let book=false
+function status(b){
+ book=b;$('bs').textContent=b?'已匯入 · 離線':'未匯入';$('erase').hidden=!b
+ rows.forEach(({d},n)=>{$('atlas'+n).hidden=!b;if(!b){$('scan'+n).removeAttribute('src');$('scan'+n).dataset.key=''}else if(d.open)displayMap(n);else{seq[n]++;URL.revokeObjectURL(urls[n]);$('scan'+n).removeAttribute('src');$('scan'+n).dataset.key=''}})
+}
+let urls=[],z=Array(14).fill(1),whole=Array(14).fill(false),seq=Array(14).fill(0)
+async function displayMap(n){
+ if(!book)return
+ let token=++seq[n],im=$('scan'+n),[p,t,r]=atlas[n][+$('sel'+n).value],area=whole[n]?null:r
+ $('full'+n).hidden=!r;$('full'+n).textContent=whole[n]?'地圖':'全頁'
+ $('num'+n).textContent='PDF '+p+'　·　'+z[n]+'×'
+ if(im.dataset.key!=p){
+ let blob=await pics('page'+p)
+ if(token!==seq[n]||!book)return
+ if(!blob){$('num'+n).textContent='請重新匯入';return}
+ if(urls[n])URL.revokeObjectURL(urls[n])
+ im.src=urls[n]=URL.createObjectURL(blob);im.dataset.key=p
+ }
+ let [a,b,w,h]=area||[0,0,100,100],frame=im.parentElement
+ frame.style.width=z[n]*100+'%';frame.style.aspectRatio=(w*1687)+'/'+(h*2160)
+ im.style.cssText='position:absolute;max-width:none;width:'+10000/w+'%;height:'+10000/h+'%;left:'+(-100*a/w)+'%;top:'+(-100*b/h)+'%'
+ frame.parentElement.scrollTo(0,0)
+}
+function zoomMap(n,v){z[n]=Math.max(1,Math.min(5,z[n]+v));displayMap(n)}
+rows.forEach(({d},n)=>{
+ let a=$('layers'+n).previousElementSibling.previousElementSibling.previousElementSibling
+ let sec=document.createElement('div');sec.hidden=true;sec.id='atlas'+n;sec.innerHTML=`<select style="width:100%" id="sel${n}" onchange="z[${n}]=1;whole[${n}]=false;displayMap(${n})">${opts(atlas[n].map(v=>v[1]))}</select><figure style="max-height:62vh;overscroll-behavior:contain"><div style="overflow:hidden;position:relative"><img id="scan${n}" alt="攻略書掃描"></div></figure><nav><small id="num${n}"></small><button onclick="zoomMap(${n},-1)">−</button><button onclick="zoomMap(${n},1)">＋</button><button id="full${n}" onclick="whole[${n}]=!whole[${n}];z[${n}]=1;displayMap(${n})">全頁</button></nav><p><small>Prima · GBA 原版攻略　用作學習研究</small></p>`
+ $('switch'+n).before(sec)
+ d.addEventListener('toggle',()=>{if(d.open)displayMap(n);else{seq[n]++;URL.revokeObjectURL(urls[n]);$('scan'+n).removeAttribute('src');$('scan'+n).dataset.key=''}})
+})
+async function writeBook(f){
+ let store=(await db).transaction('pics','readwrite').objectStore('pics')
+ for(let [p,[start,len]] of Object.entries(offsets)){
+ if(f)store.put(f.slice(start,start+len,'image/jpeg'),'page'+p)
+ else store.delete('page'+p)
+ }
+ if(f)store.put(true,'ready13');else store.delete('ready13')
+ return new Promise((ok,no)=>{store.transaction.oncomplete=ok;store.transaction.onabort=no})
+}
+$('erase').onclick=async()=>{if(confirm('移除攻略書頁？隊伍及進度會保留。')){await writeBook(null);status(false);$('msg').textContent='已移除'}}
+$('pdf').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return
+ $('msg').textContent='核對版本中…';e.target.disabled=true
+ try{
+ if(f.size!==111941267)throw Error('請揀原本解壓出嚟嘅 Guide book .pdf，唔好揀 ZIP 或重新儲存嘅版本。')
+ for(let [i] of Object.values(offsets)){let v=new Uint8Array(await f.slice(i,i+2).arrayBuffer());if(v[0]!=255||v[1]!=216)throw Error('PDF 版本唔符合。')}
+ $('msg').textContent='儲存書頁中…';await writeBook(f);status(true);$('msg').textContent='完成！打開任一章就睇到詳細地圖或攻略書頁。'
+ }catch(err){$('msg').textContent=err?.message||'儲存失敗，請檢查剩餘空間。'}finally{e.target.disabled=false;e.target.value=''}
+}
+status(false);pics('ready13').then(status).catch(()=>$('bs').textContent='本機儲存未能使用')
+document.querySelector('footer').insertAdjacentHTML('beforebegin','<p style="text-align:center;color:#b9bdcb">用作學習研究</p>')
+
+const charts=[null, ["真新鎮", "47,95 47,10", "w24,73,19,22 g40,2,23,12 g13,55,28,13", "28,31家 70,31對手 70,61研究所 49,9↑道路1 35,86水道21"], ["道路1", "45,98 45,82 22,82 22,64 72,64 72,49 34,49 34,26 57,26 57,3", "g5,85,37,13 g63,86,31,12 g46,65,49,15 g67,30,29,17 g38,14,57,15 t5,50,34,10", "24,78◆道具 56,8常青市"], ["常青市", "42,98 42,12 67,12 67,20 85,20;3,53 42,53 42,60 85,60 85,79 42,79", "w14,65,16,19 t6,7,30,36 t51,29,42,8 g67,63,14,12", "54,68中心 78,47商店 78,22道館 54,22民居 54,45學校 14,53道路22 44,7道路2"], ["道路2", "45,98 45,78 18,78 18,26 27,26 27,8", "t53,2,13,93 g23,35,29,16 g28,61,30,10 g74,73,18,20", "24,13森林口 80,12地鼠洞 81,56助手"], ["常青森林", "51,96 80,96 80,55 85,55 85,35 69,35 69,51 44,51 44,24 44,9 24,9 24,34 13,34 13,9", "t23,17,13,28 t48,8,5,27 t52,14,31,7 t9,57,41,7 t25,64,7,26 t32,75,17,9 t57,61,6,30 t68,61,6,23 g6,38,24,12 g4,70,17,23 g33,61,15,13 g62,45,17,11 g77,24,16,12", "13,8出口 10,65◆道具 41,53◆道具 90,88◆道具"], ["深灰市", "50,97 50,34 96,34;50,54 22,54", "t4,3,92,8 g64,60,25,19", "44,16博物館 29,38道館 65,46商店 35,60中心 85,35道路3"], ["道路3", "2,47 40,47 40,61 67,61 67,40 92,40 92,10", "g32,61,24,21 g82,63,14,21 t4,25,69,8 t59,54,8,35", "12,47深灰市 89,14月見山"], ["月見山 1F", "40,96 40,73 52,73 52,40 77,40 77,22 39,22 39,53 27,53 11,17", "r27,1,7,42 r5,52,16,9 r24,59,18,5 r42,28,25,6 r42,34,5,21 r58,46,5,27 r43,77,6,22 r82,35,6,41", "11,17A 37,37B 67,43C 23,89◆1 7,62◆2 59,86◆4 89,89◆5 91,57◆6 40,95入口"], ["月見山 B1F", "12,82 12,26 37,26", "r44,5,8,90 r52,49,44,6", "12,82A 37,26D 60,18B 87,39E 61,80C 87,65F"], ["月見山 B2F", "52,50 52,36 65,36 65,52 80,52 80,37 94,37 94,62 83,62 83,93 18,93 18,50 28,50 28,8 6,8 6,25", "r32,59,46,8 r29,75,45,7 r44,1,4,50 r8,32,13,9 r71,12,17,5", "52,50D 8,25出口 17,26化石 41,71E 72,24F 35,68◆3"], ["道路4", "5,63 55,63 55,79 96,79", "g60,57,18,30 g86,66,12,27 w88,21,11,16", "12,41月見山 49,29◆道具 88,79華藍市"], ["華藍市", "49,3 49,41 80,41 80,66 36,66 36,79 82,79 82,96;5,56 24,56 24,41 49,41", "w4,5,33,13 w4,11,7,38 t87,22,10,69", "45,43中心 65,46道館 58,68商店 24,65單車店 72,17失竊屋 51,9道路24"], ["道路24–25", "24,98 24,27 41,27 41,13 87,13", "w11,37,8,60 w30,49,9,47 g3,38,9,42 t49,27,40,7", "24,59金珠橋 86,13正輝屋 47,10◆道具"], ["道路5–6", "51,6 51,37 78,37 78,58 35,58 35,77 53,77 53,95", "g34,7,31,21 g9,55,15,35 g77,63,15,29 w29,68,29,8", "49,31培育屋 78,39地下道 51,92枯葉市"], ["枯葉市", "51,3 51,33 66,33 66,51 73,51 73,78;51,33 28,33 28,55;66,51 96,51", "w1,1,13,95 w12,72,84,23 w46,58,14,23", "33,12中心 65,42商店 27,41俱樂部 31,60道館 75,77碼頭 87,53道路11"], ["道路11", "2,47 26,47 26,30 58,30 58,56 96,56", "g20,60,39,17 g33,30,13,11 g64,30,14,8 g78,34,6,42", "11,29地鼠洞 19,14◆道具 66,46◆道具 91,47關卡"], ["道路9", "4,53 30,53 30,31 49,31 49,50 74,50 74,29 96,29", "g6,13,23,19 r26,60,21,16 r54,7,10,30 r71,63,25,17", "16,41◆道具 92,29道路10"], ["岩山隧道 1F", "72,7 72,26 92,26 92,50 82,50;59,30 44,30 44,10 34,10 34,46 34,78 42,78 42,92 12,92;5,9 5,47 15,47 15,26 25,26", "r12,2,5,14 r26,2,6,39 r60,2,6,39 r42,17,17,10 r42,42,39,7 r42,50,6,19 r13,52,5,12 r26,52,6,28 r63,56,34,7 r63,64,5,25 r2,66,15,6 r2,81,28,7 r43,81,21,7", "72,8入口 82,50A 59,30B 12,92C 25,26D 7,10出口 21,8◆4 83,68◆道具"], ["岩山隧道 B1F", "44,33 44,50 16,50 16,15 9,15;36,67 36,74 57,74 57,90 88,90 88,53 95,53", "r17,1,16,15 r30,16,6,26 r16,27,5,23 r32,24,20,6 r59,24,31,7 r46,42,51,7 r3,63,56,6 r75,49,6,31 r5,81,19,17 r51,81,14,18", "44,33A 9,15B 36,67C 95,53D 80,16◆1 49,57◆3 70,57◆5"], ["道路8", "97,45 75,45 75,76 36,76 36,34 10,34", "g42,37,26,28 t77,6,14,29", "14,32地下道 85,49紫苑鎮"], ["彩虹市", "97,44 40,44 40,28 14,28 14,69 31,69 31,88;40,44 58,44 58,63", "w33,54,15,9 t8,7,84,7 t53,86,40,7", "21,32百貨 48,23大廈 82,27中心 56,55遊戲中心 20,80道館"], ["紫苑鎮", "49,4 49,50 83,50 83,30;5,50 49,50 49,95", "r5,5,27,30 t5,78,25,12", "30,39中心 80,26精靈塔 47,56老人屋 80,68商店"], ["淺紅市", "96,50 59,50 59,29 49,29 49,7;7,47 14,47 14,68 61,68", "w15,44,18,10 w22,25,10,10 t71,65,21,9", "50,11狩獵區 23,35商店 21,74道館 52,74中心 77,73園長屋"], ["金黃市", "51,4 51,22 89,22 89,48 13,48 13,78 53,78 53,95;3,48 96,48", "t7,8,42,9 t9,57,29,8 t62,57,27,8", "49,44西爾佛 29,73中心 66,26商店 62,11格鬥場 80,11道館"], ["紅蓮島", "50,4 50,39 25,39 25,63 78,63 78,41", "w0,0,17,99 w1,79,97,21 w83,0,17,99", "33,29精靈屋 71,34道館 32,58研究所 58,58中心 73,59商店"], ["冠軍之路 1F", "54,96 30,96 30,78 16,78 16,15 25,15", "r30,24,50,7 r28,43,26,10 r31,72,40,9 r67,47,6,32", "25,15A 62,10◆1 52,17◆2 49,95入口"], ["冠軍之路 2F", "8,91 8,31 34,31 34,50 45,50 45,73 65,73 65,50 74,50 74,28;73,77 87,77 87,91 34,91 34,65;91,44 96,44", "r43,2,5,42 r15,48,20,7 r49,68,14,6 r70,37,19,6", "8,92A 66,40B 87,78落石 33,64◆3 51,57◆4 79,32◆5 14,24◆8 61,85C 79,48D 92,43出口"], ["冠軍之路 3F", "87,32 78,32 78,17 22,17 22,55 32,55 32,76 75,76 89,76", "r32,28,31,9 r41,61,29,6 r74,48,6,14", "76,17B 87,32C 85,51D 88,76落洞 84,43◆6 27,46◆7"], ["道路12", "46,4 46,24 68,24 68,39 43,39 43,57 67,57 67,71 45,71 45,94;5,50 43,50", "w0,0,100,100 g5,76,29,19 g7,51,18,13", "44,8紫苑鎮 65,26◆道具 18,50道路11 44,50卡比獸 24,78◆道具 46,93道路13"], ["道路13", "97,40 73,40 73,73 29,73 29,49 8,49", "w76,68,24,30 t4,7,93,15 g61,22,14,12 t34,48,29,10", "85,40道路12 14,49道路14"], ["道路14", "60,4 60,82 5,82", "g24,27,25,17 t9,10,12,56 t80,7,13,28 w83,39,17,61", "59,9道路13 12,82道路15"], ["道路15", "96,62 7,62;87,62 87,29 16,29 16,62", "t5,7,90,12 g28,39,62,12 g19,73,76,14", "14,27◆道具 12,63淺紅市"], ["道路21", "48,5 48,30 69,30 69,48 36,48 36,75 51,75 51,97", "w0,0,100,100 g5,5,32,12 g66,5,28,12 t6,23,11,8 t73,60,13,9", "48,8真新鎮 51,92紅蓮島"], ["石英高原・聯盟", "28,91 28,69 28,46 28,22 72,22 72,46 72,69 72,91", "r47,37,6,58", "28,91補給 28,69科拿 28,46希巴 28,22菊子 72,22渡 72,46冠軍 72,69博士 72,91名人堂"], ["狩獵地帶", "52,91 52,69 84,69 84,26 45,26 17,26 17,65", "w35,49,29,8 g37,62,18,12 g68,43,10,21 g34,9,31,10 g7,34,14,14 t29,32,6,46", "52,90入口 50,69中央區 84,58東區 47,26北區 16,28西區 16,53◆金假牙 16,69秘密屋"], ["常青道館", "51,95 51,63 29,63 29,37 77,37 77,15 44,15", "r6,8,15,41 r35,43,26,9 r65,60,9,33", "51,90入口 43,16坂木 77,38箭嘴區"], ["道路22–23", "95,90 30,90 30,58 49,58 49,31 49,5", "w12,42,68,24 g45,79,28,8 g20,15,24,17", "85,90常青市 54,90勁敵 29,71徽章關卡 42,53衝浪 49,9冠軍之路"], ["道路7", "48,76 52,57 52,29 14,29", "g29,51,16,37 g60,65,22,22 t73,6,15,23", "85,56金黃閘口 48,76地下道 15,28彩虹市"], ["道路10", "7,22 47,22 47,39 28,39;26,68 26,87 51,87 51,98", "w73,0,27,100 g17,8,26,13 r3,47,70,14", "16,22道路9 58,28中心 26,38北洞口 26,69南洞口 85,78發電廠 52,93紫苑鎮"]];
+const group=[[1,2,3],[4,5,6],[7,8,9,10,11],[12,13,14],[15,16],[17,39,18,19,20,38],[21],[22,29],[29,30,31,32,23,35],[24],[33,25],[3,36],[37,26,27,28],[34]]
+const passages={8:{A:9,B:9,C:9},9:{A:8,B:8,C:8,D:10,E:10,F:10},10:{D:9,E:9,F:9},18:{A:19,B:19,C:19,D:19},19:{A:18,B:18,C:18,D:18},26:{A:27},27:{A:26,B:28,C:28,D:28},28:{B:27,C:27,D:27}}
+const notes={5:'由南門沿右邊向北，再向西繞到西北出口。草叢可遇比卡超。',8:'主線由入口向北，繞過中間石牆去西北 A 梯。B、C 係支路。',9:'呢層有三條分隔嘅通道。通關行 A → D，另外兩組係 B → E、C → F。',10:'由 D 沿東面繞到底部，再沿外圍向西北，打贏研究員揀化石。',18:'行程分三段。入口 → A、B → C、D → 西北出口。先準備閃光。',19:'由 A 去 B，返上層後再由 C 去 D。相同字母連接兩層。',26:'先將石推到最右邊嘅掣，再去西北 A 梯。◆1 龍爪，◆2 神奇糖果。',27:'由 A 向南推石壓左下掣，繞上平台往 B。跟石落洞後向左推至 ◆3 附近，搵 C 梯上樓，經 D 返嚟向東離開。◆3 沙暴，◆4 萬靈藥，◆5 冰雹，◆8 防禦強化。',28:'由 B 將北面石向左推到 ◆7 附近。經平台繞去東南推石落洞，跟住跳落去。最後由 C 行到 D 落樓。◆6 活力塊，◆7 過熱。',34:'挑戰次序示意。入場前買齊補給，每場後先回復再入下一間。',35:'區域連接示意。先經東區再入北區，最後去西區攞金假牙同衝浪。'}
+const grassAreas={2:295,4:296,5:321,7:297,8:290,9:326,10:327,11:298,13:314,14:299,16:305,17:303,18:292,19:293,20:302,26:331,27:332,28:333,29:276,30:306,31:307,32:308,33:312,35:345,37:313,38:301,39:304}
+const legend='深綠斜紋＝草叢　樹叢＝林帶　藍＝水域　褐色＝岩壁　金菱＝道具'
+const refs=[0,9,10,11,12,13,14,16,17,17,17,18,19,22,24,25,29,30,31,31,32,33,38,45,49,57,62,62,63,41,42,43,44,56,65,47,61,62,32,31]
+function plot(n,id,reset=true){
+ const [name,path,terrain,points]=charts[id],host=$('geo'+n),cv=$('cv'+n),ctx=cv.getContext('2d'),cave=!!passages[id],s=$('area'+n)
+ s.value=id
+ if(reset){host.style.width='100%';host.parentElement.scrollTo(0,0)}
+ host.querySelectorAll('button').forEach(b=>b.remove())
+ const rect=(x,y,w,h,c)=>{ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
+ ctx.setTransform(2,0,0,2,0,0)
+ rect(0,0,600,500,cave?'#e2c8a5':'#b6dbae')
+ for(let i=0;i<600;i+=15)for(let j=0;j<500;j+=15)rect(i,j,2,2,'#0001')
+ for(let b of terrain.split(' ').filter(Boolean)){
+ let [x,y,w,h]=b.slice(1).split(',').map((v,i)=>v*(i%2?5:6)),k=b[0]
+ rect(x,y,w,h,({w:'#589fc5',g:'#509362',r:'#85664f',t:'#548662'})[k])
+ ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip()
+ for(let i=x;i<x+w;i+=18)for(let j=y;j<y+h;j+=16){
+ if(k=='t'){ctx.fillStyle='#31684f';ctx.beginPath();ctx.arc(i+9,j+9,9,0,7);ctx.fill();rect(i+6,j+3,6,4,'#80b071')}
+ if(k=='g'){ctx.strokeStyle='#aedc7b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(i,j+12);ctx.lineTo(i+6,j+4);ctx.stroke()}
+ if(k=='w')rect(i+2,j+6,9,2,'#ffffff50')
+ if(k=='r')rect(i,j,16,12,'#a78365')
+ }
+ ctx.restore()
+ }
+ function stroke(w,c,dash){
+ ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=w;ctx.strokeStyle=c;ctx.setLineDash(dash)
+ for(let branch of path.split(';')){ctx.beginPath();branch.split(' ').forEach((p,i)=>{let [x,y]=p.split(',');ctx[i?'lineTo':'moveTo'](6*x,5*y)});ctx.stroke()}
+ }
+ stroke(32,'#15243230',[]);stroke(26,cave?'#fff0cf':'#fff4d5',[])
+ if($('trail'+n).checked)stroke(5,'#ba2737',[9,10])
+ ctx.setLineDash([])
+ let links=[]
+ function pin(x,y,t,col,fn){
+ const b=document.createElement('button');b.textContent=t;b.style.cssText='background:'+col+';left:'+Math.max(8,Math.min(92,x))+'%;top:'+y+'%';b.onclick=fn;host.append(b)
+ }
+ for(let p of points.split(' ')){
+ let [,a,b,t]=p.match(/^(\d+),(\d+)(.+)$/),x=+a,y=+b,to=passages[id]?.[t]
+ if(to){links.push(t+' → '+charts[to][0]);pin(x,y,'↕ '+t,'#35458f',()=>{plot(n,to);$('hint'+n).textContent='已到 '+charts[to][0]+' · '+t+' 梯'});continue}
+ if(t.startsWith('◆')){
+ if(!$('loot'+n).checked)continue
+ let code=id+'-'+t+'-'+a,marked=xstate().includes(code)
+ pin(x,y,marked?'✓':t,marked?'#126445':'#875009',()=>{let arr=xstate();arr.includes(code)?arr.splice(arr.indexOf(code),1):arr.push(code);persist();plot(n,id,false)});continue}
+ let structure=/館|中心|商店|研究所|家|對手|大廈|學校|屋|場|西爾佛|百貨|俱樂部|民居|精靈塔/.test(t)
+ if(structure){rect(6*x-19,5*y-28,38,28,'#fef9e4');rect(6*x-21,5*y-31,42,11,t=='中心'?'#d13e40':t=='商店'?'#3268ae':'#ab7644');rect(6*x-5,5*y-13,10,13,'#775b4c')}
+ ctx.font='bold 19px sans-serif';ctx.textAlign='center';let w=ctx.measureText(t).width+14,X=Math.min(599-w/2,Math.max(w/2+1,x*6))
+ rect(X-w/2,y*5-14,w,28,'#173136ec');ctx.fillStyle='#fff';ctx.fillText(t,X,y*5+7)
+ }
+ $('hint'+n).textContent=links.length?'撳藍色樓梯切換樓層':'' 
+ $('note'+n).textContent=notes[id]||'按下方攻略次序行，紅色虛線標示建議方向。'
+ $('src'+n).textContent='參考 PDF 第 '+refs[id]+' 頁起 · 方位示意，非逐格行法'
+ $('near'+n).hidden=!grassAreas[id];$('near'+n).onclick=()=>zone(grassAreas[id])
+}
+function xstate(){return x.pins??=[]}
+rows.forEach(({d},n)=>{
+ let div=document.createElement('div')
+ div.innerHTML=`<select id="area${n}" style="width:100%" onchange="plot(${n},+this.value)">${group[n].map(i=>'<option value="'+i+'">'+charts[i][0]+'</option>').join('')}</select>
+ <figure class="viewport"><div id="geo${n}" class="geo"><canvas width="1200" height="1000" id="cv${n}"></canvas></div></figure>
+ <nav><button onclick="scaleGeo(${n},-1)">−</button><button onclick="scaleGeo(${n},1)">＋</button><label><input id="trail${n}" type="checkbox" checked>路線</label><label><input id="loot${n}" type="checkbox" checked>道具</label></nav>
+ <small id="hint${n}"></small><p id="note${n}"></p><button id="near${n}">附近遇敵</button><details><summary>圖例與來源</summary>${legend}。撳金色標記記錄收集，數字沿用書中編號。<p id="src${n}"></p></details>`
+ let start=$('atlas'+n),end=$('layers'+n),fold=document.createElement('details')
+ fold.innerHTML='<summary>攻略書與本機圖片</summary>';start.before(div,fold)
+ while(fold.nextElementSibling!==end)fold.append(fold.nextElementSibling)
+ for(let k of ['trail','loot'])$(k+n).onchange=()=>plot(n,+$('area'+n).value,false)
+ d.addEventListener('toggle',()=>{if(d.open)plot(n,+$('area'+n).value,false)})
+})
+function scaleGeo(n,dir){let el=$('geo'+n),v=el.parentElement,a=parseFloat(el.style.width)||100,b=Math.min(400,Math.max(100,a+75)),w=v.clientWidth/2,h=v.clientHeight/2,l=v.scrollLeft,t=v.scrollTop;el.style.width=b+'%';v.scrollTo((l+w)*b/a-w,(t+h)*b/a-h)}
 </script></html>
