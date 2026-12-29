@@ -1,6 +1,6 @@
-const cache='fr:'+self.registration.scope+'20'
+const cache='fr:'+self.registration.scope+'31'
 self.addEventListener('install',e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(['./index.html','./manifest.webmanifest','./icon.png'].map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())))
-self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();for(const k of await caches.keys())if(['1','11','12','13','14'].some(v=>k==='fr:'+self.registration.scope+v))await caches.delete(k)})()))
+self.addEventListener('activate',e=>e.waitUntil((async()=>{await self.clients.claim();for(const k of await caches.keys())if(['1','11','12','13','14','20','30'].some(v=>k==='fr:'+self.registration.scope+v))await caches.delete(k)})()))
 self.addEventListener('fetch',e=>{
  if(e.request.method==='GET')e.respondWith(caches.open(cache).then(async c=>(await c.match(e.request.mode==='navigate'?'./index.html':e.request))||fetch(e.request)))
 })
