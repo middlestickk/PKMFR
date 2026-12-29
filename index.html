@@ -2,8 +2,8 @@
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:650px;background:#17181e;color:#fff;font:16px/1.6 system-ui;padding:18px 16px 60px}header,summary,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:bold 13px monospace;letter-spacing:1px}small,footer{color:#b9bdcb;font:13px/1.6 system-ui}section{margin:20px 0;background:linear-gradient(125deg,#ac2033,#ed4733);padding:20px;border-radius:20px;position:relative;overflow:hidden}section:before{content:"";position:absolute;width:142px;height:142px;border:25px solid #ffffff22;transform:rotate(45deg);right:-43px;top:-40px}h1{margin:2px 0 10px;font-size:27px}strong{font: bold 14px monospace}progress{width:100%;accent-color:#ffdf83;height:12px;display:block;margin:12px 0}button,input,.btn{background:#30313d;color:white;border:0;font:inherit;border-radius:12px;padding:11px 14px;cursor:pointer}section button{background:white;color:#951e2d;font-weight:bold;position:relative}input[type=search]{width:100%;margin:0 0 10px}details{background:#242630;border-radius:14px;margin:9px 0;padding:0 14px;scroll-margin:12px}summary{cursor:pointer;padding:15px 0;font-weight:650}summary::-webkit-details-marker{display:none}summary b{color:#ff8874;font:700 15px monospace}summary span{flex:1}summary:after{content:'＋'}details[open]>summary:after{content:'−'}label.task{display:flex;align-items:start;padding:13px 0;border-top:1px solid #393b47;cursor:pointer}input[type=checkbox]{flex:none;width:21px;height:21px;accent-color:#6ddaba;margin:3px 12px 0 0}label:has(:checked){color:#90bdb1}aside{color:#ffdb99;padding:12px 0 18px;font-size:14px}nav{justify-content:start;flex-wrap:wrap}footer{margin-top:28px}a{color:#9be6da}#state{color:#96e7c9;letter-spacing:0}#warn{color:#ffcb73}#badges{display:flex;gap:9px;margin:16px 3px}i{background:#70162277;transform:rotate(45deg);width:15px;height:15px;border:2px solid #ffb7a8}i.on{background:#ffdc74;border-color:#fff3cf}
 [hidden]{display:none!important}body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}#tabs{position:fixed;bottom:0;left:0;right:0;margin:auto;max-width:650px;background:#202029;border-top:1px solid #46464e;display:flex;padding:9px 8px calc(10px + env(safe-area-inset-bottom));z-index:5;gap:4px}#tabs button{flex:1;padding:10px 0;font-weight:bold}button.active{background:#be3038;color:white}select{font:inherit;color:#fff;background:#353744;padding:9px;border-radius:9px;max-width:100%;border:none}.panel{background:#242630;padding:14px;border-radius:15px;margin:12px 0}.stack{display:grid;gap:7px}.entry{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;overflow-wrap:anywhere}.entry em{font:13px monospace;color:#ffac92}.entry small{display:block}dialog{background:#20222a;color:white;border:1px solid #484954;border-radius:18px;width:min(94%,520px);max-height:85dvh}dialog::backdrop{background:#000a}dialog header{position:sticky;top:0;background:#20222a;padding:5px 0}h2{margin:13px 0;font-size:21px}nav button{font-size:14px}figure{margin:10px 0;background:#181a20;border-radius:12px;overflow:auto;max-height:440px}svg{display:block;width:100%}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.chips span{background:#393949;padding:4px 8px;border-radius:7px;font-size:14px}details details{background:#191b23;padding:0 10px}.panel input{max-width:100%}button{touch-action:manipulation}#dexq{margin-top:12px}a{overflow-wrap:anywhere}
-</style>
-<header>◆ FIRE RED / 1.1 <span id="state">檢查離線狀態…</span></header>
+canvas,figure img{width:100%;display:block}#tabs button{font-size:14px;padding-inline:0}.btn{font-size:14px}#tabs button:last-child{order:-1}#tabs button:first-child{order:-2}</style>
+<header>◆ FIRE RED / 1.2 <span id="state">檢查離線狀態…</span></header>
 <section><strong>KANTO　/　關都冒險手帳</strong><h1 id="place"></h1><div id="badges"></div><div id="count"></div><progress id="bar"></progress><button id="go"></button></section>
 <div id="warn" role="status"></div><input type="search" id="q" placeholder="搜尋地點、道具、招式，例如 茶、Surf" aria-label="搜尋章節">
 <main></main>
@@ -66,19 +66,19 @@ const add=(el,s)=>el.insertAdjacentHTML('beforeend',s),types='無 一般 格鬥 
 let x={got:[],fav:[],items:[],lang:0}
 try{Object.assign(x,JSON.parse(localStorage.getItem(sk)))}catch{}
 function persist(){try{localStorage.setItem(sk,JSON.stringify(x))}catch{$('warn').textContent='未能寫入，請匯出備份'}}
-let tabs=['攻略','圖鑑','遇敵','相剋','設定']
+let tabs=['攻略','圖鑑','遇敵','相剋','設定','隊伍']
 let opts=(values)=>values.map((v,i)=>'<option value="'+i+'">'+v+'</option>').join('')
 let oldSettings=document.querySelector('body>details')
 add(document.body,`<div id="p1" hidden><h2 id="stats"></h2><nav><select id="lang">${opts(['香港舊譯','繁體中文','English','日本語','英日並排'])}</select><select id="show">${opts(['全部','未捕獲','已捕獲','最愛'])}</select></nav><input id="dexq" type="search" placeholder="編號、中文、English、日本語"><div id="results" class="stack"></div></div>
 <div id="p2" hidden><h2>地區遇敵</h2><select id="zone"></select><p><small>同區同方式下，遇到該種嘅機率。只列關都常規野遇，等級為最低至最高。</small></p><div id="wild"></div></div>
 <div id="p3" hidden><h2>防守屬性</h2><nav><select id="one">${opts(types)}</select><select id="two">${opts(types)}</select></nav><div class="panel" id="weak"></div><small>第三世代標準屬性，未計飄浮等特性、道具及場地。</small></div>
-<div id="p4" hidden><h2>設定與備份</h2><div class="panel">版本 1.1 · 關都篇<p id="inventory"></p><button onclick="location.reload()">重新載入</button></div></div>
+<div id="p4" hidden><h2>設定與備份</h2><div class="panel">版本 1.2 · 關都篇<p id="inventory"></p><button onclick="location.reload()">重新載入</button></div></div>
 <dialog id="info"></dialog><nav id="tabs">${tabs.map((t,i)=>'<button onclick="page('+i+')">'+t+'</button>').join('')}</nav>`)
 $('p4').append(oldSettings)
 add($('p4'),'<small>資料來源 · <a href="https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv">PokéAPI</a> ／ <a href="https://bulbapedia.bulbagarden.net/wiki/FRLG_walkthrough">Bulbapedia</a>。港譯供搜尋參考，部分有異名。進度只存本機。</small>')
 const title=i=>x.lang==4?dex[i-1][2]+' / '+dex[i-1][3]:dex[i-1][x.lang]
-function page(n){
- for(let i=1;i<5;i++)$('p'+i).hidden=n!=i
+function page(n){if(n===5)party();
+ for(let i=1;i<6;i++)$('p'+i).hidden=n!=i
  for(let t of [main,$('q'),document.querySelector('section')])t.hidden=n!=0
  $('empty').hidden=n!=0||rows.some(r=>!r.d.hidden)
  Array.from($('tabs').children).forEach((b,i)=>b.classList.toggle('active',n==i))
@@ -104,7 +104,7 @@ function change(k,i){toggle(k,i);list();wild();detail(i)}
 const rate=([a,m,i,r,l,h])=>method[m]+' · '+r+'% · Lv.'+l+(l==h?'':'–'+h)
 function detail(i){
  let [hk,zh,en,ja,t,s]=dex[i-1], d=$('info')
- d.innerHTML=`<header>#${i}　${t.map(j=>types[j]).join(' / ')}<button onclick="$('info').close()">關閉</button></header><h2>${title(i)}</h2>${hk} · ${zh}<p>${en} / ${ja}</p><nav><button onclick="change('got',${i})">${x.got.includes(i)?'✓ 已捕獲':'＋ 捕獲'}</button><button onclick="change('fav',${i})">${x.fav.includes(i)?'★ 最愛':'☆ 最愛'}</button></nav><h2>種族值 · ${s.reduce((a,b)=>a+b)}</h2>${s.map((v,j)=>'<div>'+['HP','攻擊','防禦','特攻','特防','速度'][j]+'　'+v+'<progress max="255" value="'+v+'"></progress></div>').join('')}<h2>防守倍率 · 未計特性</h2>${damage(...t)}<h2>關都野遇</h2><div class="stack">${enc.filter(e=>e[2]==i).map(e=>'<button class="entry" onclick="zone('+e[0]+')"><div>'+loc[e[0]]+'<small>'+rate(e)+'</small></div>›</button>').join('')||'表內未有常規野遇資料，未計進化、交換、特殊事件或贈送。'}</div>`
+ d.innerHTML=`<header>#${i}　${t.map(j=>types[j]).join(' / ')}<button onclick="$('info').close()">關閉</button></header><h2>${title(i)}</h2>${hk} · ${zh}<p>${en} / ${ja}</p><nav><button onclick="change('got',${i})">${x.got.includes(i)?'✓ 已捕獲':'＋ 捕獲'}</button><button onclick="change('fav',${i})">${x.fav.includes(i)?'★ 最愛':'☆ 最愛'}</button></nav><button style="margin-top:10px" onclick="assign(${i})">加入隊伍</button><h2>關都進化路線</h2>${evolution(i)}<h2>種族值 · ${s.reduce((a,b)=>a+b)}</h2>${s.map((v,j)=>'<div>'+['HP','攻擊','防禦','特攻','特防','速度'][j]+'　'+v+'<progress max="255" value="'+v+'"></progress></div>').join('')}<h2>防守倍率 · 未計特性</h2>${damage(...t)}<h2>關都野遇</h2><div class="stack">${enc.filter(e=>e[2]==i).map(e=>'<button class="entry" onclick="zone('+e[0]+')"><div>'+loc[e[0]]+'<small>'+rate(e)+'</small></div>›</button>').join('')||'表內未有常規野遇資料，未計進化、交換、特殊事件或贈送。'}</div>`
  if(!d.open)d.showModal();d.scrollTop=0
 }
 $('zone').innerHTML=Object.entries(loc).sort((a,b)=>a[1].localeCompare(b[1],undefined,{numeric:true})).map(([i,t])=>'<option value="'+i+'">'+t+'</option>').join('')
@@ -122,11 +122,81 @@ rows.forEach(({d},n)=>{
  route(n,0)
 })
 const prevChange=main.onchange;main.onchange=e=>{if(all.includes(e.target.id))prevChange(e)}
-$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({guide:key,done:[...done],extra:x})],{type:'application/json'}));a.download='FireRed-11.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
-$('load').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let b=JSON.parse(await f.text()),y=b.extra;if(b.guide!==key||!valid(b.done)||y&&(![0,1,2,3,4].includes(y.lang)||!['got','fav','items'].every(k=>Array.isArray(y[k])&&y[k].every(i=>Number.isInteger(i)&&i>=0&&i<=151))))throw Error();if(confirm(y?'覆蓋所有進度？':'還原 V1.0 主線？圖鑑記錄會保留。')){done=new Set(b.done);commit();if(y){x={got:y.got,fav:y.fav,items:y.items,lang:y.lang};persist()}location.reload()}}catch{alert('備份格式錯誤')}e.target.value=''}
-page(0)
-async function offline(){try{let reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;let c=await caches.open('fr:'+new URL('./',location).href+'11');if(!await c.match('./index.html'))throw Error();$('state').textContent='● 可離線';reg.update().catch(()=>{})}catch{$('state').textContent='離線未確認'}}
+$('save').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({guide:key,done:[...done],extra:x})],{type:'application/json'}));a.download='FireRed-12.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)}
+$('load').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let b=JSON.parse(await f.text()),y=b.extra;if(b.guide!==key||!valid(b.done)||y&&(![0,1,2,3,4].includes(y.lang)||!['got','fav','items'].every(k=>Array.isArray(y[k])&&y[k].every(i=>Number.isInteger(i)&&i>=0&&i<=151))))throw Error();if(confirm(y?'覆蓋所有進度？':'還原 V1.0 主線？圖鑑記錄會保留。')){done=new Set(b.done);commit();if(y){x={got:y.got,fav:y.fav,team:Array.isArray(y.team)&&y.team.length===6&&y.team.every(i=>Number.isInteger(i)&&i>=0&&i<=151)?y.team:x.team,items:y.items,lang:y.lang};persist()}location.reload()}}catch{alert('備份格式錯誤')}e.target.value=''}
+async function offline(){try{let reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;let c=await caches.open('fr:'+new URL('./',location).href+'12');if(!await c.match('./index.html'))throw Error();$('state').textContent='● 可離線';reg.update().catch(()=>{})}catch{$('state').textContent='離線未確認'}}
 offline()
 const jp='マサラタウン|トキワのもり・ニビシティ|おつきみやま|ハナダシティ|クチバシティ・サントアンヌごう|イワヤマトンネル|タマムシシティ|シオンタウン・ポケモンタワー|セキチクシティ・サファリゾーン|ヤマブキシティ・シルフカンパニー|グレンタウン・ポケモンやしき|トキワシティ|チャンピオンロード|セキエイこうげん'.split('|')
 rows.forEach(({d},i)=>add(d.querySelector('p'),'<br><small>'+jp[i]+'</small>'))
+const lines='1 16 32,4 16 36,7 16 36,10 7 10,13 7 10,16 18 36,19 20,21 20,23 22,25 雷之石,27 22,29 16 月之石,32 16 月之石,35 月之石,37 火之石,39 月之石,41 22,43 21 葉之石,46 24,48 31,50 26,52 28,54 33,56 28,58 火之石,60 25 水之石,63 16 交換,66 28 交換,69 21 葉之石,72 30,74 25 交換,77 40,79 37,81 30,84 31,86 34,88 38,90 水之石,92 25 交換,96 26,98 28,100 30,102 葉之石,104 28,109 35,111 42,116 32,118 33,120 水之石,129 20,138 40,140 40,147 30 55'.split(',').map(r=>r.split(' '))
+function evolution(i){
+ let link=j=>'<button class="'+(j===i?'active':'')+'" onclick="detail('+j+')">'+title(j)+'</button>'
+ let s=lines.find(([a,...b])=>i>=+a&&i<=+a+b.length)
+ if(i>=133&&i<=136)return link(133)+['水','雷','火'].map((t,j)=>'<p>↳ '+t+'之石 → '+link(134+j)+'</p>').join('')
+ if(!s)return '<small>關都 151 圖鑑內無其他階段</small>'
+ return link(+s[0])+s.slice(1).map((m,j)=>'<div style="padding:5px;color:#ffc68c">↓ '+(+m?'Lv.'+m:m)+'</div>'+link(+s[0]+j+1)).join('')
+}
+x.team??=Array(6).fill(0)
+add(document.body,'<div id="p5" hidden><h2>出戰隊伍</h2><small>手動記錄 · 點名稱查圖鑑，↑ 調整次序</small><div id="party"></div></div>')
+function party(){
+ $('party').innerHTML=x.team.map((i,j)=>'<div class="panel"><small>0'+(j+1)+'</small>'+(i?entry(i):'　空位')+'<nav style="margin-top:8px"><button onclick="choose('+j+')">'+(i?'更換':'＋ 加入')+'</button>'+(i?'<button onclick="put('+j+',0)">移除</button>':'')+(j?'<button onclick="swap('+j+')">↑</button>':'')+'</nav></div>').join('')
+}
+function swap(j){let t=x.team;[t[j-1],t[j]]=[t[j],t[j-1]];persist();party()}
+function put(j,i){x.team[j]=i;persist();$('info').close();party()}
+function choose(j){
+ let d=$('info');d.innerHTML='<header>位置 '+(j+1)+'<button onclick="$(\'info\').close()">取消</button></header><input type="search" id="find" placeholder="編號或中英日名稱"><div id="pick" class="stack"></div>'
+ $('find').oninput=()=>{let q=$('find').value.trim().toLowerCase();$('pick').innerHTML=dex.map((p,k)=>!q||p.slice(0,4).join(' ').toLowerCase().includes(q)||+q==k+1?'<button onclick="put('+j+','+(k+1)+')">#'+(k+1)+' '+title(k+1)+'</button>':'').join('')||'搵唔到'};$('find').oninput();d.showModal();d.scrollTop=0
+}
+function assign(i){let d=$('info');d.innerHTML='<header>加入 '+title(i)+'<button onclick="detail('+i+')">返回</button></header><div class="stack">'+x.team.map((p,j)=>'<button onclick="put('+j+','+i+');page(5)">'+(j+1)+'　'+(p?'取代 '+title(p):'空位')+'</button>').join('')+'</div>';d.scrollTop=0}
+const scenes=['真新鎮 1號道路 常青市','2號道路 常青森林 深灰市','3號道路 月見山 4號道路','華藍市 金珠橋 正輝小屋','枯葉道館 枯葉市 碼頭','紫苑鎮 岩山隧道 10號道路','彩虹道館 遊戲中心 彩虹大廈','紫苑鎮 精靈塔 塔頂','淺紅道館 淺紅市 狩獵地帶','西爾佛 金黃市 道館','紅蓮島 21號水道 真新鎮','南入口 常青市 常青道館','23號道路 冠軍之路 石英高原','大堂 四天王 冠軍']
+function draw(n){
+ let a=$('art'+n),c=a.getContext('2d'),rock=[2,5,12].includes(n),water=[3,4,8,10].includes(n)
+ function rect(x,y,w,h,col){c.fillStyle=col;c.fillRect(x,y,w,h)}
+ rect(0,0,360,226,rock?'#a58979':'#72c593')
+ let seed=n+57,r=()=>((seed=seed*16807%2147483647)/2147483647)
+ for(let i=0;i<900;i++)rect(~~(r()*360),~~(r()*226),3,2,'#fff2')
+ for(let y=0;y<226;y+=22)for(let x=0;x<360;x+=20){
+ if(x>25&&x<316&&y>8&&y<185&&r()<.71)continue
+ rect(x+7,y+16,5,6,'#654839');rect(x+1,y+7,17,12,rock?'#634d4e':'#21684c');rect(x+4,y+2,12,13,rock?'#836666':'#33995c');rect(x+6,y,8,8,rock?'#ceae94':'#97dc60')}
+ if(water){rect(0,91,360,47,'#327baf');for(let i=0;i<90;i++)rect(~~(r()*355),94+~~(r()*40),6,2,'#80cfe4')}
+ let points=[[65+~~(r()*90),182],[150+~~(r()*65),111],[215+~~(r()*72),42]]
+ if(n==10)points=[[165,183],[165,112],[165,42]]
+ for(let w of [25,19]){
+ let col=w==25?'#aa8057':'#f4dfa6'
+ for(let k=0;k<2;k++){let [x,y]=points[k],[u,v]=points[k+1];rect(x-w/2,y-w/2,u-x+w,w,col);rect(u-w/2,v-w/2,w,y-v+w,col)}}
+ scenes[n].split(' ').forEach((t,k)=>{
+ let [x,y]=points[k]
+ if(/市|鎮|館|屋|中心|大廈|塔|聯盟|西爾佛|原|冠軍|大堂/.test(t)){
+ rect(x-19,y-29,38,28,'#554950');rect(x-17,y-19,34,16,'#fff4cd');rect(x-5,y-14,10,13,'#374959');rect(x-21,y-32,42,16,['#c74d49','#3784bc','#c68c35'][k]);rect(x-18,y-32,36,4,'#fff6');rect(x-15,y-12,7,6,'#72afd8')
+ }else if(rock){rect(x-16,y-23,32,22,'#665153');rect(x-9,y-17,18,16,'#201e2b')}
+ c.font='bold 13px sans-serif';c.textAlign='center';let w=c.measureText(t).width+18;rect(x-w/2,y+4,w,22,'#14212eee');c.fillStyle='white';c.fillText(t,x,y+20)
+ })
+}
+const db=new Promise((ok,no)=>{let r=indexedDB.open('fr-local-maps',1);r.onupgradeneeded=()=>r.result.createObjectStore('pics');r.onsuccess=()=>ok(r.result);r.onerror=no})
+async function pics(n,op='get',value){
+ let store=(await db).transaction('pics',op=='get'?'readonly':'readwrite').objectStore('pics')
+ return new Promise((ok,no)=>{let req=op=='put'?store.put(value,n):store.get(n);store.transaction.oncomplete=()=>ok(req.result);store.transaction.onabort=no})
+}
+async function showPic(n,j=0){
+ let files=(await pics(n))||[],img=$('photo'+n)
+ if(img.src)URL.revokeObjectURL(img.src)
+ img.hidden=!files.length;$('art'+n).hidden=!!files.length;$('remove'+n).hidden=!files.length
+ if(files.length)img.src=URL.createObjectURL(files[j])
+ img.dataset.j=j
+ $('switch'+n).innerHTML=files.length>1?files.map((_,k)=>'<button class="'+(j==k?'active':'')+'" onclick="showPic('+n+','+k+')">圖 '+(k+1)+'</button>').join(''):''
+}
+async function editPic(n,f){
+ try{let a=(await pics(n))||[]
+ if(f){if(!f.length)return;a.push(...f)}
+ else{if(!confirm('移除而家顯示嘅本機地圖？'))return;a.splice(+$('photo'+n).dataset.j,1)}
+ await pics(n,'put',a);await showPic(n,f?a.length-f.length:0)
+ }catch{alert('無法儲存，請檢查裝置空間或瀏覽器設定。')}
+}
+rows.forEach(({d},n)=>{
+ $('layers'+n).insertAdjacentHTML('beforebegin',`<nav id="switch${n}"></nav><figure onclick="this.firstElementChild.style.width=this.lastElementChild.style.width=this.firstElementChild.style.width=='200%'?'100%':'200%'"><canvas id="art${n}" width="360" height="226"></canvas><img id="photo${n}" hidden alt="本機地圖"></figure><small>內置圖只示意地區關係，非實際地形。點圖放大。</small><nav style="margin:10px 0"><label class="btn">＋ 本機地圖<input hidden multiple type="file" accept="image/png,image/jpeg,image/webp" onchange="editPic(${n},Array.from(this.files));this.value=''"></label><button hidden id="remove${n}" onclick="editPic(${n})">移除本圖</button></nav>`)
+ draw(n);showPic(n).catch(()=>{})
+})
+add($('p4'),'<p>每章可加入多張地圖，只存本機，不隨 JSON 匯出。請保留原圖。</p>')
+
+page(0)
 </script></html>
