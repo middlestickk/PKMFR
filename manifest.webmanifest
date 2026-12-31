@@ -1,1 +1,1 @@
-{"name":"火紅冒險手帳","short_name":"火紅手帳","start_url":"./","scope":"./","display":"standalone","background_color":"#17181e","theme_color":"#17181e","icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]}
+{"name": "PokéAtlas", "short_name": "PokéAtlas", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#17181e", "theme_color": "#17181e", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png"}]}
