@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'sha256-yE2W3CQ+M0SGnIqWEce1JUXvDUDTzeazz//T5nIX9iU='; script-src-attr 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17181e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><title>PokéAtlas</title>
+<!doctype html><html lang="zh-HK"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'sha256-K8Sbs9V911HvPr9M6l9+yXn6BWhuiEQ3wnTG7C95ykM='; script-src-attr 'unsafe-inline'; worker-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#17181e"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png"><title>PokéAtlas</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:650px;background:#17181e;color:#fff;font:16px/1.6 system-ui;padding:18px 16px 60px}header,summary,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font:bold 13px monospace;letter-spacing:1px}small,footer{color:#b9bdcb;font:13px/1.6 system-ui}section{margin:20px 0;background:linear-gradient(125deg,#ac2033,#ed4733);padding:20px;border-radius:20px;position:relative;overflow:hidden}section:before{content:"";position:absolute;width:142px;height:142px;border:25px solid #ffffff22;transform:rotate(45deg);right:-43px;top:-40px}h1{margin:2px 0 10px;font-size:27px}strong{font: bold 14px monospace}progress{width:100%;accent-color:#ffdf83;height:12px;display:block;margin:12px 0}button,input,.btn{background:#30313d;color:white;border:0;font:inherit;border-radius:12px;padding:11px 14px;cursor:pointer}section button{background:white;color:#951e2d;font-weight:bold;position:relative}input[type=search]{width:100%;margin:0 0 10px}details{background:#242630;border-radius:14px;margin:9px 0;padding:0 14px;scroll-margin:12px}summary{cursor:pointer;padding:15px 0;font-weight:650}summary::-webkit-details-marker{display:none}summary b{color:#ff8874;font:700 15px monospace}summary span{flex:1}summary:after{content:'＋'}details[open]>summary:after{content:'−'}label.task{display:flex;align-items:start;padding:13px 0;border-top:1px solid #393b47;cursor:pointer}input[type=checkbox]{flex:none;width:21px;height:21px;accent-color:#6ddaba;margin:3px 12px 0 0}label:has(:checked){color:#90bdb1}aside{color:#ffdb99;padding:12px 0 18px;font-size:14px}nav{justify-content:start;flex-wrap:wrap}footer{margin-top:28px}a{color:#9be6da}#state{color:#96e7c9;letter-spacing:0}#warn{color:#ffcb73}#badges{display:flex;gap:9px;margin:16px 3px}i{background:#70162277;transform:rotate(45deg);width:15px;height:15px;border:2px solid #ffb7a8}i.on{background:#ffdc74;border-color:#fff3cf}
 [hidden]{display:none!important}body{padding-bottom:calc(110px + env(safe-area-inset-bottom))}#tabs{position:fixed;bottom:0;left:0;right:0;margin:auto;max-width:650px;background:#202029;border-top:1px solid #46464e;display:flex;padding:9px 8px calc(10px + env(safe-area-inset-bottom));z-index:5;gap:4px}#tabs button{flex:1;padding:10px 0;font-weight:bold}button.active{background:#be3038;color:white}select{font:inherit;color:#fff;background:#353744;padding:9px;border-radius:9px;max-width:100%;border:none}.panel{background:#242630;padding:14px;border-radius:15px;margin:12px 0}.stack{display:grid;gap:7px}.entry{text-align:left;display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;overflow-wrap:anywhere}.entry em{font:13px monospace;color:#ffac92}.entry small{display:block}dialog{background:#20222a;color:white;border:1px solid #484954;border-radius:18px;width:min(94%,520px);max-height:85dvh}dialog::backdrop{background:#000a}dialog header{position:sticky;top:0;background:#20222a;padding:5px 0}h2{margin:13px 0;font-size:21px}nav button{font-size:14px}figure{margin:10px 0;background:#181a20;border-radius:12px;overflow:auto;max-height:440px}svg{display:block;width:100%}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}.chips span{background:#393949;padding:4px 8px;border-radius:7px;font-size:14px}details details{background:#191b23;padding:0 10px}.panel input{max-width:100%}button{touch-action:manipulation}#dexq{margin-top:12px}a{overflow-wrap:anywhere}
@@ -235,7 +235,36 @@ body .modes64 button[aria-pressed=true],#pa6 .modes64 button[aria-pressed=true]{
 #pa6 .quick7>div,.quick7>div{display:flex;gap:6px;width:100%;overflow:auto;padding:4px 0}
 .quick7>div button{flex:none}
 #pa6 .paBar button{padding:7px 11px}
-#pa6 .entry7 button{max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere}#pa6 .entry7 label{line-height:1.65}#pa6 .paCard{overflow-wrap:anywhere}#pa6 .quick7{margin-top:10px}</style>
+#pa6 .entry7 button{max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere}#pa6 .entry7 label{line-height:1.65}#pa6 .paCard{overflow-wrap:anywhere}#pa6 .quick7{margin-top:10px}#pa6 .bar741 button{font:bold 13px monospace;background:none;padding:4px;color:white}
+#pa6 .bar741 button:first-child,#pa6 .bar741 button:last-child,#pa6 .bar741 button:nth-child(2){font-size:23px;min-width:32px}
+#pa6 .bar741{align-items:center;background:#111217}
+#net741{color:#88e5ce;font:bold 13px system-ui}
+.bar741 b,#pa6 .team741 b{color:#ff9b91}
+#pa6 .hero741{padding:20px;margin:18px 0 10px;border-radius:21px;background:radial-gradient(circle at 95% 6%,#fff2 0 16%,#fff1 16% 25%,transparent 25%),linear-gradient(130deg,#9e1731,#e44532);font-size:16px;color:white}
+#pa6 .hero741 h1{font:bold 28px system-ui;color:white;margin:13px 0 4px}
+#pa6 .hero741 b{font:bold 14px monospace}
+#pa6 .hero741 p{color:white;font-size:15px;line-height:1.55;margin:10px 0}
+.hero741 progress{display:block;width:100%;height:10px;accent-color:#dfbe66;margin:12px 0}
+#pa6 .hero741 button,#pa6 .bag741 button{width:100%;margin:12px 0 0;background:white;color:#97162a;font-size:16px;min-height:48px}
+#pa6 .bag741 button{background:#812537;color:white;margin:14px 0}
+.line741{display:flex;justify-content:space-between;align-items:center;margin:14px 0 8px}
+.grid741,.team741,.nav741,.tabs741{display:grid;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.team741{grid-template-columns:repeat(3,minmax(0,1fr))}
+.team741>div{background:#232531;border-radius:16px;overflow:hidden;border:1px solid #373947}
+#pa6 .team741 button{background:none;width:100%;padding:6px 1px;min-height:120px;font:14px system-ui;line-height:1.8;margin:0}
+#pa6 .team741 button+button{min-height:44px;width:50%;background:#303340;color:#ffaea4}
+.nav741{grid-template-columns:46px 1fr 46px;margin-top:10px}
+.tabs741{grid-template-columns:repeat(5,1fr);gap:4px}
+#pa6 :is(.grid741,.tabs741,.nav741) button{padding:6px 1px;margin:0;min-width:0}
+#pa6 .tabs741 .paOn,#pa6 .strip741 .paOn{background:#c43838;color:white}
+.strip741{display:flex;overflow:auto;gap:4px}
+#pa6 .strip741 button{flex:none;color:#9ae1d1}
+#pa6 .tick741{display:flex;gap:14px;padding:14px 0;align-items:flex-start;border-top:1px solid #41434e;font-size:16px;line-height:1.7}
+#pa6 .tick741 input{width:22px;height:22px;flex:none;accent-color:#69cbb0}
+.tick741 input:checked+span{color:#8dceb6}
+#pa6 details{background:#242630;padding:13px;border-radius:14px;margin:10px 0}
+#pa6 summary{padding:7px 0;font-weight:600}
+.grid75{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;align-items:center;font-size:14px}#pa6 .grid75 input{min-width:0;width:100%;padding:4px}#pa6 .grid75 b{color:#91d7ca}</style>
 <header><button id="home32" onclick="document.querySelectorAll('dialog[open]').forEach(r=>r.close());$('q').value='';page(0)">⌂ 首頁</button> FIRE RED / 4.2 <span id="state">檢查離線狀態…</span></header>
 <section><strong>KANTO　/　關都冒險手帳 · 用作學習研究</strong><h1 id="place"></h1><div id="badges"></div><div id="count"></div><progress id="bar"></progress><button id="go"></button></section>
 <div id="warn" role="status"></div><input type="search" id="q" placeholder="搜尋章節、地點或道具" aria-label="搜尋章節">
@@ -304,7 +333,7 @@ let oldSettings=document.querySelector('body>details')
 add(document.body,`<div id="p1" hidden><h2 id="stats"></h2><nav><select id="lang">${opts(['香港舊譯','繁體中文','English','日本語','英日並排','英中並排'])}</select><select id="show">${opts(['全部','未捕獲','已捕獲','最愛'])}</select></nav><input id="dexq" type="search" placeholder="編號、中文、English、日本語"><div id="results" class="stack"></div></div>
 <div id="p2" hidden><h2>地區遇敵</h2><select id="zone"></select><p><small>同區同方式下，遇到該種嘅機率。關都及七之島常規野遇，等級為最低至最高。</small></p><div id="wild"></div></div>
 <div id="p3" hidden><h2>弱點相剋</h2><nav><select id="one">${opts(types)}</select><select id="two">${opts(types)}</select></nav><div class="panel" id="weak"></div><small>第三世代標準屬性，未計飄浮等特性、道具及場地。</small></div>
-<div id="p4" hidden><h2>設定與備份</h2><div class="panel">版本 7.4 · 用作學習研究 · 關都及七島<p id="status32"></p><p id="inventory"></p><button onclick="location.reload()">重新載入</button></div></div>
+<div id="p4" hidden><h2>設定與備份</h2><div class="panel">版本 7.5 · 用作學習研究 · 關都及七島<p id="status32"></p><p id="inventory"></p><button onclick="location.reload()">重新載入</button></div></div>
 <dialog id="where32"></dialog><dialog id="info"></dialog><nav id="tabs">${tabs.map((t,i)=>'<button onclick="page('+i+')">'+t+'</button>').join('')}</nav>`)
 $('p4').append(oldSettings)
 add($('p4'),'<small>資料來源 · <a href="https://github.com/PokeAPI/pokeapi/tree/master/data/v2/csv">PokéAPI</a> ／ <a href="https://bulbapedia.bulbagarden.net/wiki/FRLG_walkthrough">Bulbapedia</a>。港譯供搜尋參考，部分有異名。進度只存本機。</small>')
@@ -347,7 +376,7 @@ function net32(){
 }
 async function offline(){
  net32()
- try{let reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;let c=await caches.open('fr:'+new URL('./',location).href+'74');ready32=!!await c.match('./index.html');reg.update().catch(()=>{})}catch{}
+ try{let reg=await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready;let c=await caches.open('fr:'+new URL('./',location).href+'75');ready32=!!await c.match('./index.html');reg.update().catch(()=>{})}catch{}
  net32()
 }
 for(let ev of ['online','offline','pageshow'])addEventListener(ev,net32)
@@ -808,7 +837,7 @@ const links4=[['關都及七島 · 30 節','hub72()'],['NPC 及特殊取得','ev
 add(document.body,'<dialog id="drawer4"></dialog><dialog id="item4"></dialog><dialog id="battle4"></dialog>')
 function draw4(){$('drawer4').classList.remove('gen5');E('drawer4','<header>FIRE RED　/　07</header>'+B('‹ 世代選單','generations5()')+links4.map(([t,f],j)=>'<button class="'+(here4==f?'active':'')+'" onclick="$(\'drawer4\').close();'+f+'"><span class="coral">'+num(j)+'</span>　'+t+'</button>').join('')+B('收起 ×',"$('drawer4').close()"));$('drawer4').showModal();$('drawer4').scrollTop=0}
 $('drawer4').onclick=e=>{if(e.clientX>$('drawer4').getBoundingClientRect().right)$('drawer4').close()}
-document.querySelector('body>header').innerHTML='<button aria-label="選單" onclick="draw4()">☰</button><button aria-label="返回" onclick="back4()">‹</button><button id="logo4" aria-label="首頁" onclick="page(0)">FIRE <b>RED</b> 7.4</button><span id="state"></span><button aria-label="搜尋" onclick="search4()">⌕</button>'
+document.querySelector('body>header').innerHTML='<button aria-label="選單" onclick="draw4()">☰</button><button aria-label="返回" onclick="back4()">‹</button><button id="logo4" aria-label="首頁" onclick="page(0)">FIRE <b>RED</b> 7.5</button><span id="state"></span><button aria-label="搜尋" onclick="search4()">⌕</button>'
 let finger4
 document.addEventListener('touchstart',e=>finger4=e.touches[0],{passive:true})
 document.addEventListener('touchend',e=>{let t=e.changedTouches[0];if(!finger4||Math.abs(t.clientY-finger4.clientY)>45)return;if($('drawer4').open&&t.clientX-finger4.clientX>80)$('drawer4').close();else if(!document.querySelector('dialog[open]')&&finger4.clientX>22&&finger4.clientX<65&&t.clientX-finger4.clientX>90&&!e.target.closest('input,select,#photo,#part img'))draw4()},{passive:true})
@@ -1024,7 +1053,7 @@ function find43(){
 modal43.onclose=()=>{if($('query43'))find43()}
 function picture43(n,v,j=-1,zoom=1){
  let d=world[n],u=urls43['map/'+n],[w,h]=d[6]
- if(!u)return '<p>喺設定匯入 PokeAtlas-Universal-Pack-v7.4.zip 即可睇地形同定位。</p>'+(d[5].length&&refMaps32[d[5][0]]?'<img style="width:100%" src="'+refMaps32[d[5][0]]+'">':'')
+ if(!u)return '<p>喺設定匯入 PokeAtlas-Universal-Pack-v7.4.1.zip 即可睇地形同定位。</p>'+(d[5].length&&refMaps32[d[5][0]]?'<img style="width:100%" src="'+refMaps32[d[5][0]]+'">':'')
  return '<div class="scroll43"><div class="map43" style="width:'+zoom*100+'%"><img width="'+w*16+'" height="'+h*16+'" src="'+u+'" alt="'+en32(n)+'">'+(v?(v===4?ev5(n):d[v]).map((r,i)=>{
  let [a,b]=v===3?r:r.slice(1),flag=n+a+'_'+b
  if(!Number.isFinite(+a)||v==2&&!include31(r[0]))return ''
@@ -1181,17 +1210,17 @@ function show6(k,s,b='gens6()'){
  if(k==='dexmon'&&['front74','gym74','hunt74'].includes(mode6))b=mode6+'()';if(k==='dexmon'&&mode6==='collect73')b='collect73()';if(k==='dexmon'&&mode6==='map7')b='returnMap7()'
  if(k==='dexmon'&&ho7()&&mode6==='chapter')b='chapter6('+pg6+')';if(k==='dexmon'&&mode6==='boss7')b='boss7()'
 
- mode6=k;dialog6.style.setProperty('--a',accent6[gen6()]||accent6[0])
+ b=originFix741(k,b); mode6=k;dialog6.style.setProperty('--a',accent6[gen6()]||accent6[0])
  dialog6.innerHTML='<div class="paInner">'+(k==='start'?'':'<div class="paBar">'+btn6('‹',b)+btn6('☰ 選單','nav7()')+btn6('首頁','start6()')+btn6('搜尋','search7()')+'</div>')+s+'</div>'
- if(!dialog6.open)dialog6.showModal();dialog6.scrollTop=0
+ if(!dialog6.open)dialog6.showModal();dialog6.scrollTop=0;bar741(k,b)
 }
 function start6(){
  if(!games6[last6])last6=10
- show6('start','<div class="paCover"><small>FIELD GUIDE　 /　 VOL. 07.4</small><div class="paOrbit"><i></i><strong>✦</strong></div><h1>Poké<span>Atlas</span></h1><p>GEN 01 — 09　／　1,025 種</p><button class="paStart" onclick="gens6()">▶　START</button>'+btn6('全國總圖鑑 · 1,025','play62(27)')+(games62[last62]?btn6('繼續　'+games62[last62],'play62('+last62+')'):btn6('繼續　'+games6[last6],'play6('+last6+')'))+btn6('圖包及備份','manager6()')+'<small>V7.4　·　非官方　／　用作學習研究</small></div>')
+ show6('start','<div class="paCover"><small>FIELD GUIDE　 /　 VOL. 07.5</small><div class="paOrbit"><i></i><strong>✦</strong></div><h1>Poké<span>Atlas</span></h1><p>GEN 01 — 09　／　1,025 種</p><button class="paStart" onclick="gens6()">▶　START</button>'+btn6('全國總圖鑑 · 1,025','play62(27)')+(games62[last62]?btn6('繼續　'+games62[last62],'play62('+last62+')'):btn6('繼續　'+games6[last6],'play6('+last6+')'))+btn6('圖包及備份','manager6()')+'<small>V7.5　·　非官方　／　用作學習研究</small></div>')
 }
 function gens6(){show6('gens','<h1>揀個世代</h1><p>選擇遊戲後會載入該版本嘅紀錄。</p>'+gens5.map((s,j)=>j<3?'<button class="paCard" style="--a:'+accent6[j]+'" onclick="pick6('+j+')"><em>GEN 0'+(j+1)+'</em><h2>'+reg6[j]+'　›</h2><small>'+s+'</small></button>':'<button class="paCard" style="--a:#64dcb8" onclick="menu62('+(j+1)+')"><em>GEN 0'+(j+1)+'　·　圖鑑</em><h2>'+['神奧・城都','合眾','卡洛斯・豐緣','阿羅拉・關都','伽勒爾・神奧・洗翠','帕底亞・密阿雷'][j-3]+'　›</h2><small>'+s+'</small></button>').join('')+btn6('管理圖包及備份','manager6()'),'start6()')}
-function pick6(g){show6('pick','<h1>'+reg6[g]+'</h1>'+family6[g].map(i=>'<button class="paCard" style="--a:'+accent6[g]+'" onclick="play6('+i+')"><h2>'+games6[i]+'　›</h2><small>'+(i==10?'詳細攻略　·　相容 V5 存檔':i>=12?'日版 · 共通流程，未有獨立野遇表':(i<3?'海外版 · ':'')+'Beta　·　章節、路線、圖鑑')+'</small></button>').join(''))}
-function play6(i){iq73='';only73=false;last62=-1;localStorage.removeItem('pa.last62');if($('drawer4').open)$('drawer4').close();
+function pick6(g){show6('pick','<h1>'+reg6[g]+'</h1>'+family6[g].map(i=>'<button class="paCard" style="--a:'+accent6[g]+'" onclick="play6('+i+')"><h2>'+games6[i]+'　›</h2><small>'+(i==10?'詳細攻略　·　相容 V5 存檔':i>=7&&i<=11?'章節攻略 · 六人隊伍 · 地圖定位':i>=12?'日版 · 共通流程，未有獨立野遇表':(i<3?'海外版 · ':'')+'Beta　·　章節、路線、圖鑑')+'</small></button>').join(''))}
+function play6(i){target75=0;enemy75=[];old741=false;iq73='';only73=false;last62=-1;localStorage.removeItem('pa.last62');if($('drawer4').open)$('drawer4').close();
  local61=true;shine61=false;type61=0;v6=last6=i;localStorage.setItem('pa6last',i);q6='';query7='';layer7=0;filter6=0;dialog6.close()
  if(fr6()){page(0);return}
  load6();home6()
@@ -1199,7 +1228,7 @@ function play6(i){iq73='';only73=false;last62=-1;localStorage.removeItem('pa.las
 function exit6(){v6=10;dialog6.close();page(0)}
 function blurb6(){return ['','海外紅版。初始三選一；阿柏蛇同卡蒂狗可自行捉。','海外藍版。沙鼠同六尾可自行捉。','拍檔比卡超拒絕雷之石。御三家可分開領取。','鳳王先登場。電台塔攞虹色之羽。','洛奇亞先登場。電台塔攞銀色之羽。','水君有獨立劇情；唔好照金銀版周圍追。','熔岩隊追求固拉多，冠軍係大吾。','海洋隊追求蓋歐卡，冠軍係大吾。','兩隊都要對付，冠軍係米可利。','火紅','葉綠 · 路線同火紅相近，遇敵同交換對象有分別。','日版綠 · 紅綠共通主線。限定種及交換清單仍待核實。','日版藍 · 日版交換同野遇有別於海外藍；只列共通路線。'][v6]}
 function route6(){return roads6[region6()]}
-function home6(){let r=route6(),j=r.findIndex((a,j)=>!a6.marks.includes(j));pg6=j<0?r.length-1:j
+function oldHome741(){let r=route6(),j=r.findIndex((a,j)=>!a6.marks.includes(j));pg6=j<0?r.length-1:j
  show6('home',short7()+(v6===11?'<p>新版請揀「攻略 30 節」。下方舊版簡要流程保留原有獨立進度。</p>':'')+'<small>GEN 0'+(gen6()+1)+'　/　BETA</small><h1>'+games6[v6]+'</h1><p>'+blurb6()+'</p>'+(v6===11?'<label>初始拍檔 · 篩選遊走精靈<select onchange="a6.starter=+this.value;save6();home6()">'+['未指定','奇異種子','小火龍','車厘龜'].map((t,i)=>'<option value="'+i+'" '+(i===a6.starter?'selected':'')+'>'+t+'</option>').join('')+'</select></label><p>伊貝導航借用火紅底圖。</p>':'')+'<div class="paBox"><small>章節 '+a6.marks.length+' / '+r.length+'</small><h2>'+r[pg6][0]+'</h2>'+btn6(j<0?'重溫攻略':'繼續冒險　›','chapter6('+pg6+')',true)+btn6('路線圖','map6()')+'</div>'+numbers6()+'<div>'+btn6('分代圖鑑及收藏','dex6()',true)+btn6('補完計劃','filter6=5;dex6()')+btn6('備份','manager6()')+'</div><h2>章節目錄</h2>'+r.map(([t,n],i)=>'<button class="paLine" onclick="chapter6('+i+')">'+(a6.marks.includes(i)?'✓':num(i))+'　'+t+'<small>'+n+'</small></button>').join(''), 'pick6('+gen6()+')')}
 function patch6(i){
  let v=v6
@@ -1213,7 +1242,7 @@ const methods6={1:'步行',2:'舊釣竿',3:'好釣竿',4:'超級釣竿',5:'滑�
 function encounters6(){return (wild6[v6]||[]).filter(([i,l,m])=>!(v6===10&&m===28&&roam5()&&i!==roam5())&&!(v6===11&&m==28&&i>=243&&i<=245&&a6.starter&&i!==[244,245,243][a6.starter-1]))}
 function places6(i){let [,n,z]=route6()[i];return [n,...z.split(',').map(t=>+t?'Route '+t:t)]}
 function match6(n,l){return area6[l].split(' ·')[0].toLowerCase().replace(/[^a-z0-9]/g,'')===n.toLowerCase().replace(/[^a-z0-9]/g,'')}
-function chapter6(i){
+function oldChapter741(i){
  pg6=i;let a=route6()[i],d=patch6(i),s=a.slice(3)
  if(v6===11&&i===6)s[0]='斬樹入館打莉佳，彩虹大廈後門上天台領伊貝。'
  if(v6===11&&i===13)s=['入名人堂後開始七島後篇。','解鎖洞窟後過金珠橋滑浪南下入洞。']
@@ -1419,7 +1448,7 @@ const entries63=names63.map((_,g)=>g?Object.entries(atlas63).filter(([k,r])=>r[0
 let busy63=false,sel63=new Set([0,1,2,3,4,5,6,7])
 const mib63=n=>(n/1048576).toFixed(1)+' MiB',sum63=a=>a.reduce((s,v)=>s+(v?.size||0),0)
 function ui63(){
- return '<div id="u63"><small>UNIVERSAL PACK　／　7.4</small><h2>離線圖包</h2><p id="total63">讀取本機資料…</p><fieldset id="fields63" disabled><label class="all63"><input type="checkbox" id="all63" onchange="choose63(-1,this.checked)">全部選取</label><div id="groups63"></div><div id="size63"></div><button class="apply63" id="apply63" onclick="$(&quot;zip63&quot;).click()">安裝或更新所選項目</button><input hidden type="file" id="zip63" accept=".zip,application/zip" onchange="run63(this.files[0])"><button id="remove63" onclick="run63(null)">移除所選圖片</button></fieldset><p role="status" id="note63"></p><small>揀原裝 Universal Pack ZIP，唔使解壓。相同圖片會跳過。容量按圖片檔案計，未包括資料庫及 App 快取。</small></div>'
+ return '<div id="u63"><small>UNIVERSAL PACK　／　7.4.1</small><h2>離線圖包</h2><p id="total63">讀取本機資料…</p><fieldset id="fields63" disabled><label class="all63"><input type="checkbox" id="all63" onchange="choose63(-1,this.checked)">全部選取</label><div id="groups63"></div><div id="size63"></div><button class="apply63" id="apply63" onclick="$(&quot;zip63&quot;).click()">安裝或更新所選項目</button><input hidden type="file" id="zip63" accept=".zip,application/zip" onchange="run63(this.files[0])"><button id="remove63" onclick="run63(null)">移除所選圖片</button></fieldset><p role="status" id="note63"></p><small>揀原裝 Universal Pack ZIP，唔使解壓。相同圖片會跳過。容量按圖片檔案計，未包括資料庫及 App 快取。</small></div>'
 }
 function choose63(i,on){
  if(i<0)sel63=new Set(on?[0,1,2,3,4,5,6,7]:[])
@@ -1453,7 +1482,7 @@ async function run63(file){
  const note=t=>{if($('note63'))$('note63').textContent=t}
  let msg='',changed=0,same=0,mapChange=!remove&&prune7&&groups.includes(0),src=mapFiles63||[],next=remove?null:src.slice(0,maps63.length),jobs=[]
  try{
- if(!remove&&file.size!==length63)throw Error('請揀 PokeAtlas-Universal-Pack-v7.4.zip 原檔。')
+ if(!remove&&file.size!==length63)throw Error('請揀 PokeAtlas-Universal-Pack-v7.4.1.zip 原檔。')
  if(remove){mapChange=groups.includes(0)&&!!src.length;for(let g of groups)if(g)for(let [k] of entries63[g])if(blobs63[k])jobs.push([k,null])}
  else{
  const queue=groups.flatMap(i=>entries63[i])
@@ -1581,7 +1610,7 @@ function name7(k){if(ho7()&&/^HM0[1-8]_/.test(k))return k.slice(0,4)+' '+en32(k.
 function item7(k){let u=sheets61[alias7['icons/'+k]]||urls43['item/'+k];return (u?'<img src="'+u+'" alt=""> ':'')+name7(k)}
 function short7(i){
  if(!g7())return ''
- let s='<div class="quick7">'+(pair72()?btn6('攻略 30 節','hub72()')+btn6('人物','eventList72()')+btn6('道具','items72()')+btn6('限定','exclusive72()'):'')+btn6('隊伍','squad7()')+btn6('地圖・道具','find7()')+btn6('首領對策','boss7()')+btn6('冠軍後','post7()')
+ let s='<div class="quick7">'+(pair72()?btn6('攻略 30 節','hub72()')+btn6('人物','eventList72()')+btn6('道具','items72()')+btn6('限定','exclusive72()'):'')+btn6('隊伍','squad7()')+btn6('地圖・道具','find7()')+btn6('對戰分析','lab75()')+btn6('首領對策','boss7()')+btn6('冠軍後','post7()')
  if(v6===9)return s+menu74()+'</div>';if(rs73())return s+btn6('拾取及事件','items73()')+btn6('限定與收藏','collect73()')+'</div>';if(i!=null){let keys=fr6()?points43[i]?.split(' ')||[]:Object.keys(areas7()).filter(n=>places6(i).some(p=>norm7(n)===norm7(p)||norm7(n).startsWith(norm7(p))&&!/^Route/i.test(p)&&/GYM|1F$|B1F$/.test(n)))
  if(ho7())keys.push(...(['LITTLEROOT_TOWN_PROFESSOR_BIRCHS_LAB','PETALBURG_WOODS','RUSTBORO_CITY_GYM','GRANITE_CAVE_STEVENS_ROOM','SLATEPORT_CITY_OCEANIC_MUSEUM_1F','MAUVILLE_CITY_GYM','METEOR_FALLS_1F_1R MT_CHIMNEY','PETALBURG_CITY_GYM','ROUTE119_WEATHER_INSTITUTE_1F','FORTREE_CITY_GYM',v6===9?'MAGMA_HIDEOUT_1F AQUA_HIDEOUT_1F':v6===7?'MAGMA_HIDEOUT_1F':'AQUA_HIDEOUT_1F','SEAFLOOR_CAVERN_ENTRANCE','SKY_PILLAR_1F','VICTORY_ROAD_1F','EVER_GRANDE_CITY_POKEMON_LEAGUE EVER_GRANDE_CITY_CHAMPIONS_ROOM','SKY_PILLAR_TOP'][i]||'').split(' '))
  s+='<div>'+[...new Set(keys)].filter(allowed7).map(n=>link7(n)).join('')+'</div>'}
@@ -1612,7 +1641,7 @@ function check7(k){if(fr6())toggle('flags',k);else{let p=a6.plan??={};p['p7'+k]=
 function tick7(k){return '<input type="checkbox" aria-label="完成" '+((fr6()?ft(k):a6.plan?.['p7'+k])?'checked':'')+' onchange="check7(\''+k+'\')"> '}
 function trainer7(t){
  let r=ho7()?geo7[ed7()][1][t]?.[1]:foes[t]?.[0]
- return (r||[]).map(([i,l,m])=>dex[i-1]?'<div class="entry7">'+sprite61(i,40,v6)+' '+btn6(dex[i-1][1]+' Lv.'+l,'mon6('+i+')')+'<small>'+(m?.map(j=>moves[j]?.[0]).filter(Boolean).join(' / ')||'未列固定招式')+'</small>弱點 · '+types.map((a,j)=>j&&factor(j,i)>1?a+' ×'+factor(j,i):'').filter(Boolean).join('、')+tip7(i,m)+'</div>':'').join('')||'隊伍按劇情變動或未核實'}
+ return (r||[]).map(([i,l,m])=>dex[i-1]?'<div class="entry7">'+sprite61(i,40,v6)+' '+btn6(dex[i-1][1]+' Lv.'+l,'mon6('+i+')')+'<small>'+(m?.map(j=>moves[j]?.[0]).filter(Boolean).join(' / ')||'未列固定招式')+'</small>弱點 · '+types.map((a,j)=>j&&factor(j,i)>1?a+' ×'+factor(j,i):'').filter(Boolean).join('、')+tip7(i,m)+btn6('比較六隻',"lab75("+i+","+l+","+JSON.stringify(m||[])+")")+'</div>':'').join('')||'隊伍按劇情變動或未核實'}
 let backMap7=null
 function returnMap7(){if(backMap7)map7(...backMap7);else find7()}
 let history72=[],undo72=false
@@ -1645,8 +1674,8 @@ function put7(j,i,l,m){
 }
 function squad7(){
  if(fr6()){dialog6.close();page(5);return}
- let base=dex.map((d,j)=>'<option value="'+(j+1)+'">'+(a6.held[j+1]?'✓ ':'')+d[2]+' · '+d[1]+'</option>')
- show6('squad7','<h2>出戰六隻</h2><p>✓ 已持有優先。可以預先試配隊，唔會更改圖鑑。</p><datalist id="mv7">'+Object.entries(moves).filter(([k,m])=>+k&&m?.[0]).map(([k,m])=>'<option value="'+m[0]+'"></option>').join('')+'</datalist>'+team7().map(([i,l,m],j)=>'<div class="paBox">0'+(j+1)+' '+(i?sprite61(i,44,v6):'')+'<select id="poke7'+j+'" onchange="put7('+j+',+this.value,1,[]);squad7()"><option value="0">空位</option>'+base.slice().sort((a,b)=>+b.includes('✓')- +a.includes('✓')).join('')+'</select>'+(i?'Lv. <input type="number" min="1" max="100" value="'+l+'" onchange="put7('+j+','+i+',this.value,team7()['+j+'][2]);this.value=team7()['+j+'][1]">'+[0,1,2,3].map(k=>'<input list="mv7" placeholder="招式 '+(k+1)+' · 中英文" value="'+(moves[m[k]]?.[0]||'')+'" onchange="selectMove7(this,'+j+','+k+')">').join(''):'')+'</div>').join('')+btn6('查看首領對策','boss7()'),'boss7()')
+ let base=dex.slice(0,max6()).map((d,j)=>'<option value="'+(j+1)+'">'+(a6.held[j+1]?'✓ ':'')+d[2]+' · '+d[1]+'</option>')
+ show6('squad7','<h2>出戰六隻</h2><p>✓ 已持有優先。可以預先試配隊，唔會更改圖鑑。</p><datalist id="mv7">'+Object.entries(moves).filter(([k,m])=>+k&&m?.[0]).map(([k,m])=>'<option value="'+m[0]+'"></option>').join('')+'</datalist>'+team7().map(([i,l,m],j)=>'<div class="paBox">0'+(j+1)+' '+(i?sprite61(i,44,v6):'')+'<select id="poke7'+j+'" onchange="put7('+j+',+this.value,1,[]);squad7()"><option value="0">空位</option>'+base.slice().sort((a,b)=>+b.includes('✓')- +a.includes('✓')).join('')+'</select>'+(i?'Lv. <input type="number" min="1" max="100" value="'+l+'" onchange="put7('+j+','+i+',this.value,team7()['+j+'][2]);this.value=team7()['+j+'][1]">'+[0,1,2,3].map(k=>'<input list="mv7" placeholder="招式 '+(k+1)+' · 中英文" value="'+(moves[m[k]]?.[0]||'')+'" onchange="selectMove7(this,'+j+','+k+')">').join(''):'')+'</div>').join('')+(g7()?btn6('查看首領對策','boss7()'):''),'home6()')
  team7().forEach(([i],j)=>$('poke7'+j).value=i)
 }
 function selectMove7(el,j,k){
@@ -1744,7 +1773,7 @@ const titles72=[...rows.map(r=>r.name),...ep4.map(r=>r[1]),...extraCh5.map(r=>r[
 const more72=[
 'PALLET_TOWN_PROFESSOR_OAKS_LAB VIRIDIAN_CITY_MART PALLET_TOWN_RIVALS_HOUSE ROUTE22','ROUTE2 PEWTER_CITY_GYM','ROUTE4_POKEMON_CENTER_1F','ROUTE25_SEA_COTTAGE CERULEAN_CITY_GYM CERULEAN_CITY_BIKE_SHOP','VERMILION_CITY_HOUSE1 VERMILION_CITY_POKEMON_FAN_CLUB SSANNE_CAPTAINS_OFFICE VERMILION_CITY_GYM','DIGLETTS_CAVE ROUTE2_EAST_BUILDING ROUTE10_POKEMON_CENTER_1F','CELADON_CITY_CONDOMINIUMS_1F CELADON_CITY_CONDOMINIUMS_ROOF_ROOM CELADON_CITY_DEPARTMENT_STORE_4F CELADON_CITY_GYM ROCKET_HIDEOUT_B1F ROCKET_HIDEOUT_B2F ROCKET_HIDEOUT_B3F','LAVENDER_TOWN_VOLUNTEER_POKEMON_HOUSE ROUTE12 ROUTE16 ROUTE16_HOUSE','SAFARI_ZONE_EAST SAFARI_ZONE_NORTH SAFARI_ZONE_SECRET_HOUSE FUCHSIA_CITY_WARDENS_HOUSE FUCHSIA_CITY_GYM','SAFFRON_CITY_DOJO SILPH_CO_3F SILPH_CO_7F SILPH_CO_11F','CINNABAR_ISLAND_POKEMON_LAB_EXPERIMENT_ROOM POKEMON_MANSION_1F POKEMON_MANSION_2F POKEMON_MANSION_3F CINNABAR_ISLAND_GYM','THREE_ISLAND_BERRY_FOREST VIRIDIAN_CITY_GYM','ROUTE23','INDIGO_PLATEAU_POKEMON_CENTER_1F','PALLET_TOWN_PROFESSOR_OAKS_LAB ONE_ISLAND_POKEMON_CENTER_1F','ONE_ISLAND_POKEMON_CENTER_1F','FOUR_ISLAND_POKEMON_DAY_CARE','SIX_ISLAND_DOTTED_HOLE_B1F SIX_ISLAND_DOTTED_HOLE_B2F SIX_ISLAND_DOTTED_HOLE_B3F SIX_ISLAND_DOTTED_HOLE_B4F','ONE_ISLAND_POKEMON_CENTER_1F','','CERULEAN_CITY','','POWER_PLANT SEAFOAM_ISLANDS_B4F MT_EMBER_SUMMIT','ONE_ISLAND_POKEMON_CENTER_1F ROUTE2 VIRIDIAN_CITY','FIVE_ISLAND_LOST_CAVE_ENTRANCE FIVE_ISLAND_LOST_CAVE_ROOM1','NAVEL_ROCK_EXTERIOR NAVEL_ROCK_BASE NAVEL_ROCK_SUMMIT','BIRTH_ISLAND_EXTERIOR','SEVEN_ISLAND_TRAINER_TOWER','MT_MOON_B2F SAFFRON_CITY_DOJO','FOUR_ISLAND_POKEMON_DAY_CARE ROUTE13']
 const maps72=i=>[...new Set(((points43[i]||'')+' '+more72[i]).split(' '))].filter(n=>kanto7[n])
-function hub72(){
+function hub72(){if(v6===11)return toc741();
  show6('hub72','<small>'+games6[v6]+'　/　KANTO</small><h2>關都及七島</h2>'+btn6('人物及特殊取得','eventList72()')+btn6('限定及交換','exclusive72()')+btn6('伊貝補完','ee72()')+btn6('道具定位','items72()')+btn6('首領','boss7()')+'<p>01–14 主線　15–22 冠軍後　23–30 選修</p>'+titles72.map((t,i)=>'<button class="paCard" onclick="guide72('+i+')">'+num(i)+'　'+t+'　'+(i>=22?'›':tasks72(i).every((_,k)=>done72(i,k))?'✓':tasks72(i).filter((_,k)=>done72(i,k)).length+'/'+tasks72(i).length)+'</button>').join(''),'home7()')
 }
 function tasks72(i){return i<14?rows[i].ids.map((_,k)=>chapters[i][2+k]):i<22?tasks4(i-14):[]}
@@ -1755,7 +1784,7 @@ function step72(i,k){
  else{check7('KANTO_'+i+'_'+k)}
  guide72(i);dialog6.scrollTop=y
 }
-function guide72(i){active72=i;
+function guide72(i){if(v6===11)return stage741(i);active72=i;
  let a=maps72(i),s=tasks72(i),notes=i<14?walk31.filter(r=>+r[0]===i).flatMap(r=>r.slice(2)):i<22?[post43[i-14][3]]:[extraCh5[i-22][1]]
  if(i===23)notes.push('開局奇異種子 → 炎帝；小火龍 → 水君；車厘龜 → 雷公。Switch 版已修正吼叫後永久消失嘅問題。')
  if(i===25||i===26)notes.push('Switch 版入名人堂後檢查背包嘅 '+(i===25?'MysticTicket':'AuroraTicket')+'，去枯葉港搭船。GBA 原版需要相應活動船票。')
@@ -1781,7 +1810,7 @@ function itemsRows72(){
  list.push('<div class="entry7">'+tick7(id)+item7(k)+(h?' · 隱藏':'')+'<small>'+use+'</small>'+link7(n,name7(n)+'　('+x+', '+y+')',j)+'</div>')})
  E('ir72','<p>已取 '+count+' / '+total+'</p>'+list.join(''))
 }
-function stepBack72(){if(['front74','gym74','hunt74'].includes(mode6))return mode6+'()';if(mode6==='collect73')return 'collect73()';if(ho7()&&mode6==='chapter')return 'chapter6('+pg6+')';if(mode6==='items73')return 'items73()';if(mode6==='post7')return 'post7()';
+function stepBack72(){if(mode6==="stage741")return back741().replace("stage741","restore741");if(['front74','gym74','hunt74'].includes(mode6))return mode6+'()';if(mode6==='collect73')return 'collect73()';if(ho7()&&mode6==='chapter')return 'chapter6('+pg6+')';if(mode6==='items73')return 'items73()';if(mode6==='post7')return 'post7()';
  if(mode6==='guide72')return 'guide72('+active72+')'
  if(mode6==='events72')return 'eventList72(lastEvent72)'
  if(mode6==='items72')return 'items72(stage72)'
@@ -1977,7 +2006,7 @@ const fac74=[
 ['PYRAMID','對戰金字塔','Brandon',21,70,'層','每輪七層，拾取補給，搵藍色出口。樓層隨機生成，唔好當固定地圖行。']]
 function front74(){
  let s='<small>BATTLE FRONTIER　／　EMERALD</small><h2>對戰開拓區</h2><p>通關後攞 S.S. Ticket，首次搭船搵 Scott，再喺港口揀 Battle Frontier。以下按單打連勝計，數字包括首腦戰。銀金標記可分開記錄。</p>'+link7('BATTLE_FRONTIER_OUTSIDE_WEST','西區')+link7('BATTLE_FRONTIER_OUTSIDE_EAST','東區')+link7('BATTLE_FRONTIER_EXCHANGE_SERVICE_CORNER','BP 兌換')+link7('BATTLE_FRONTIER_SCOTTS_HOUSE','Scott 屋企')+spots73('BATTLE_FRONTIER_OUTSIDE_EAST',0)+link7('ARTISAN_CAVE_B1F','工匠之穴')
- for(let [k,n,t,l,h,u,d]of fac74)s+='<details class="entry7"><summary>'+n+' · '+t+'　'+(a6.plan?.['p7F_'+k+'_1']?'金':a6.plan?.['p7F_'+k+'_0']?'銀':'')+'</summary><p>'+d+'</p>'+link7('BATTLE_FRONTIER_BATTLE_'+k+'_LOBBY','入口 · '+en32(k))+[l,h].map((x,j)=>'<div class="entry7">'+tick7('F_'+k+'_'+j)+(j?'金':'銀')+' · 第 '+x+' '+u+(k==='FACTORY'?'':brains74[k].slice(3*j,3*j+3).map(([i,b,m])=>'<div class="entry7">'+btn6(dex[i-1][1],'mon6('+i+')')+' '+name7(b)+'<small>'+m.map(z=>moves[z][0]).join(' / ')+'</small>'+tip7(i,m)+'</div>').join(''))+'</div>').join('')+'</details>'
+ for(let [k,n,t,l,h,u,d]of fac74)s+='<details class="entry7"><summary>'+n+' · '+t+'　'+(a6.plan?.['p7F_'+k+'_1']?'金':a6.plan?.['p7F_'+k+'_0']?'銀':'')+'</summary><p>'+d+'</p>'+link7('BATTLE_FRONTIER_BATTLE_'+k+'_LOBBY','入口 · '+en32(k))+[l,h].map((x,j)=>'<div class="entry7">'+tick7('F_'+k+'_'+j)+(j?'金':'銀')+' · 第 '+x+' '+u+(k==='FACTORY'?'':brains74[k].slice(3*j,3*j+3).map(([i,b,m])=>'<div class="entry7">'+btn6(dex[i-1][1],'mon6('+i+')')+' '+name7(b)+'<small>'+m.map(z=>moves[z][0]).join(' / ')+'</small>'+tip7(i,m)+btn6('比較六隻',"lab75("+i+","+l+","+JSON.stringify(m||[])+")")+'</div>').join(''))+'</div>').join('')+'</details>'
  show6('front74',s+'<p>資料參考 · pret/pokeemerald · Bulbapedia。用作學習研究。</p>','home6()')
 }
 function where74(i){
@@ -1987,6 +2016,144 @@ function where74(i){
  if([380,381].includes(i))s+='<p>通關後電視選'+(i===380?'紅色':'藍色')+'先會喺野外遊走。另一隻要交換或使用活動無限船票。</p>'
  if([345,347].includes(i))s+=spots73('DESERT_UNDERPASS',0)+spots73('RUSTBORO_CITY_DEVON_CORP_2F',0)
  return s?'<h3>綠寶石 · 特殊取得</h3>'+s:''
+}
+
+let tab741=0,area741=0,old741=false
+const lg741=()=>v6===11,count741=()=>lg741()?30:route6().length,back741=()=>'stage741('+[pg6,tab741,area741]+')',B741=btn6
+function bar741(k,b){
+ if(fr6()||late7||!games6[v6])return
+ let bar=dialog6.querySelector('.paBar');if(!bar)return
+ bar.classList.add('bar741')
+ bar.innerHTML=B741('☰','nav7()')+B741('‹',b)+B741('<b>'+games6[v6].split(' ')[1].toUpperCase()+'</b> 7.5','home6()')+'<span id="net741"></span>'+B741('⌕','search7()')
+ net741()
+}
+function net741(){if($('net741'))$('net741').textContent=navigator.onLine?'● 連線中':'● 已離線'}
+for(let k of ['online','offline'])addEventListener(k,net741)
+function data741(i){
+ if(lg741())return [titles72[i],i<14?names[i]:i<22?ep4[i-14][0]:'Side Quest',i<22?tasks72(i):[extraCh5[i-22][1]],i<14?chapters[i].at(-1):i<22?post43[i-14][3]:i===23?'初始拍檔 · 奇異種子 → 炎帝，小火龍 → 水君，車厘龜 → 雷公。':i===25||i===26?'前往枯葉港前先確認有 '+(i===25?'MysticTicket':'AuroraTicket')+'。':'']
+ let a=route6()[i],s=a.slice(3)
+ if(v6===9&&i===12)s[1]='入覺醒神殿搵米可利，去天空之柱喚醒烈空坐。返琉璃市攞 HM07，再打亞當。'
+ if(v6===9&&i===13)s[1]='冠軍之路前段迎戰滿充，到聯盟先補藥同 PP。'
+ if(v6===9&&i===10)s[1]='先完成熔岩隊基地，再去凱那港。水靜市嘅基地有大師球。'
+ if(v6===9&&i===11)s[0]='打雙子後先去宇宙中心，再去搵大吾攞 Dive。'
+ return [a[0],a[1],s,[patch6(i),ho7()?(v6===9?tips74:tips73)[i]:''].filter(Boolean).join(' ')]
+}
+function ok741(i,k){return lg741()?done72(i,k):a6.marks.includes(i)||!!a6.plan?.['p7TASK_'+i+'_'+k]}
+function all741(){return Array.from({length:count741()},(_,i)=>data741(i)[2].map((_,k)=>ok741(i,k)))}
+function hero741(i,p,home=false){
+ let [zh,en,s]=data741(i),a=p[i],r=home?p.flat():a,n=r.filter(Boolean).length,f=Math.round(n*100/r.length)
+ return '<section class="hero741"><b>'+(home?'CONTINUE':'STAGE')+'　/　'+num(i)+' · '+p.length+(home?'':'　 · '+n+' / '+r.length)+'</b><h1>'+en+'</h1>'+zh+(home?'<p>'+(s[a.indexOf(false)]||'本章已完成')+'</p>':'')+'<progress max="'+r.length+'" value="'+n+'"></progress>'+(home?'整體 '+f+'%　完成 '+p.filter(x=>x.every(Boolean)).length+'/'+p.length+' 章　'+(lg741()?'後篇 '+p.slice(14,22).filter(x=>x.every(Boolean)).length+'/8':'')+B741('▶　繼續冒險','stage741('+i+')'):'')+'</section>'
+}
+const labels741=['攻略','地圖','遇敵','道具','對戰']
+function home6(){
+ old741=false;if(fr6())return exit6()
+ let p=all741(),i=p.findIndex(a=>a.includes(false));pg6=i=i<0?p.length-1:i
+ let cards=team7().map(([id,l],j)=>'<div>'+B741(id?sprite61(id,54,v6,use64(a6.shine[id]))+'<div>'+dex[id-1][2]+'</div><b id="lv741'+j+'">Lv.'+l+'</b>':'＋<br>位置 '+(j+1),'squad7()')+(id?[-1,1].map(d=>B741(d>0?'▲':'▼','level741('+j+','+d+')')).join(''):'')+'</div>').join('')
+ show6('home',hero741(i,p,true)+short7()+'<div class="line741"><strong>我的隊伍</strong>'+B741('管理隊伍 ›','squad7()')+'</div><div class="team741">'+cards+'</div><div class="bag741">'+B741('精靈背包 · BAG　'+Object.values(a6.held).reduce((a,b)=>a+b,0)+' 隻　›','bag741()')+'</div><div class="grid741">'+B741('世代選單','gens6()')+B741('遺漏清單','toc741(true)')+'</div>'+numbers6()+B741('收藏及家族補完　›','filter6=5;dex6()')+'<h3>章節捷徑</h3><div class="grid741">'+labels741.slice(1).map((x,k)=>B741(x+'　↗','stage741('+i+','+(k+1)+')')).join('')+B741('全部章節　01 — '+p.length,'toc741()')+B741('圖鑑 '+a6.got.length+'/'+max6(),'filter6=0;dex6()')+'</div>'+B741('圖包及備份','manager6()')+(lg741()?B741('初始拍檔及舊版獨立進度','old741=true;oldHome741()'):'')+B741('路線總覽','map6()'),'pick6('+gen6()+')')
+}
+function level741(j,d){let [id,l,m]=team7()[j];put7(j,id,+l+d,m);$('lv741'+j).textContent='Lv.'+team7()[j][1]}
+function bag741(){
+ show6('bag741','<h2>精靈背包</h2>'+B741('新增捕獲紀錄','filter6=0;dex6()')+Object.entries(a6.held).filter(([,n])=>n).map(([i,n])=>'<div class="paBox">'+B741(dex[i-1][2]+' · '+dex[i-1][1]+' ×'+n,'mon6('+i+')')+'<select onchange="equip741(+this.value,'+i+')"><option disabled selected>加入隊伍…</option>'+team7().map(([id],j)=>'<option value="'+j+'">'+(j+1)+' · '+(dex[id-1]?.[2]||'空位')+'</option>').join('')+'</select></div>').join(''),'home6()')
+}
+function equip741(j,i){if(team7()[j][0]&&!confirm('替換呢個位置嘅精靈及配招？'))return bag741();put7(j,i,1,[]);squad7()}
+function toc741(m=false){let p=all741();show6('toc741','<h2>'+(m?'未完成章節':'章節目錄')+'</h2>'+(p.map((a,i)=>m&&a.every(Boolean)?'':'<button class="paLine" onclick="stage741('+i+')">'+num(i)+'　'+data741(i)[0]+'<small>'+data741(i)[1]+'　'+a.filter(Boolean).length+'/'+a.length+'</small></button>').join('')||'所有章節已完成'),'home6()')}
+function chapter6(i){return old741&&lg741()?oldChapter741(i):stage741(i)}
+function mark741(i,k,n){if(!lg741())return task7(i,k,n);let y=dialog6.scrollTop;check7('KANTO_'+i+'_'+k);stage741(i);dialog6.scrollTop=y}
+function terrain741(n){
+ let [w,h,a,b,c]=areas7()[n],u=ho7()?sheets61[alias7[ed7()+'/'+n]]:urls43['map/'+n]
+ return '<div class="paBox"><b>'+name7(n)+'</b><p>道具 '+a.length+'　對戰 '+b.length+'　出口 '+c.length+'</p>'+(u?B741('<img style="width:100%;display:block" src="'+u+'">放大及查看標記　↗',"map7('"+n+"')"):link7(n,'查看定位清單')+B741('匯入圖包','manager6()'))+'</div>'
+}
+function local741(n,t){
+ let [w,h,a,b,c]=areas7()[n],e=lg741()?special72(n):pins73(n),r=wildAt7(n)
+ let s=t===2?r.map(([m,i,p,l,h])=>B741(dex[i-1][1]+' · '+method[m]+' '+p+'% Lv.'+l+(l===h?'':'–'+h),'mon6('+i+')')).join(''):t===3?a.map((q,j)=>row73(n,q,j)).join(''):t===4?b.map(([k],j)=>'<details><summary>'+name7(k)+'</summary>'+link7(n,'地圖定位',j+a.length)+trainer7(k)+'</details>').join(''):e.map((q,j)=>lg741()?spot72(n,j):spots73(n,j)).join('')+[...new Set(c.map(q=>q[0]))].filter(allowed7).map(k=>link7(k,'出口 › '+name7(k))).join('')
+ return s?'<section class="paBox">'+link7(n)+'<div>'+s+'</div></section>':''
+}
+function stage741(i,t=0,z=0){
+ old741=false;pg6=i;tab741=t;area741=z
+ let p=all741(),a=p[i],[zh,en,s,hint]=data741(i),m=lg741()?maps72(i):ho7()?rm73(i):[],go=(j,k=0,l=0)=>'stage741('+[j,k,l]+')',f=(j,d)=>j<0||j>=p.length?'<span></span>':B741(d,go(j))
+ let top='<div class="nav741">'+f(i-1,'‹')+B741('☷　章節目錄　'+num(i)+' / '+p.length,'toc741()')+f(i+1,'›')+'</div>'+hero741(i,p)+'<div class="tabs741">'+labels741.map((x,k)=>B741(x,go(i,k),k===t)).join('')+'</div>'+short7()+'<div class="strip741">'+m.map((n,j)=>B741(name7(n),go(i,1,j),t===1&&j===z)).join('')+'</div>'
+ let wild=()=>places6(i).map(n=>{let r=encounters6().filter(q=>match6(n,q[1]));return r.length?fold(n+' · '+new Set(r.map(q=>q[0])).size+' 種',r.map(([id,l,m,b,e])=>B741(title(id)+' · '+methods6[m]+' '+b+'–'+e,'mon6('+id+')')).join('')):''}).join('')
+ let body=''
+ if(!t){
+ let note=lg741()&&i<14?walk31.filter(r=>+r[0]===i).flatMap(r=>r.slice(2)).join('<br>'):''
+ body='<div class="paBox">'+s.map((x,k)=>'<label class="tick741"><input type="checkbox" '+(a[k]?'checked':'')+' onchange="mark741('+[i,k,s.length]+')"><span>'+x+'</span></label>').join('')+'<p style="color:#ffda91">'+hint+'</p></div><div class="bag741">'+B741('查看本章地圖　→',go(i,1))+'</div>'+(note?fold('路線及注意事項',note):'')+fold('捕獲紀錄',capture741(m)+B741('登記本章遇敵',go(i,2))+B741('精靈背包','bag741()')+B741('搜尋圖鑑','filter6=0;dex6()'))+fold('更多地點資料',m.map(n=>summary741(n)).join('')+(ho7()?details73(i):!g7()?wild():'')+(!m.length?B741('路線總覽','map6()'):'')+(lg741()&&i>=22?extraCh5[i-22][2].map(id=>B741(title(id),'mon6('+id+')')).join(''):''))
+ }else if(t===1)body=m.length?terrain741(m[z])+local741(m[z],0):B741('查看路線總覽','map6()')
+ else if(g7()){
+ body=m.map(n=>local741(n,t)).join('')||'<p>呢章未有相關定位紀錄。</p>'
+ if(t===2)body+=m.map(n=>(lg741()?special72(n):pins73(n)).map(([id],j)=>id?(lg741()?spot72(n,j):spots73(n,j)):'').join('')).join('')
+ if(t===4)body=B741('首領對策','boss7()')+body
+ }else body=t===2?wild()||'暫無野遇表。':'<p>未有獨立'+labels741[t]+'表。以下係本章流程。</p>'+s.join('<br>')+'<p>'+hint+'</p>'
+ show6('stage741',top+body+'<div class="grid741">'+B741('返回首頁','home6()')+f(i+1,'下一章 ›')+'</div>','home6()')
+ if(t===1)dialog6.querySelector('.strip741 .paOn')?.scrollIntoView({block:'nearest',inline:'center'})
+}
+function summary741(n){
+ let [w,h,a,b,c]=areas7()[n],r=wildAt7(n)
+ return '<details><summary>'+name7(n)+'<br>野遇 '+new Set(r.map(q=>q[1])).size+' 種 · 道具 '+a.length+' · 對戰 '+b.length+'</summary>'+terrain741(n)+[0,2,3,4].map(t=>local741(n,t)).join('')+'</details>'
+}
+let origin741='',y741=0,opens741=[]
+function originFix741(k,b){
+ if(mode6==='stage741'&&['dexmon','map7','boss7','lab75'].includes(k)){
+ y741=dialog6.scrollTop;opens741=[...dialog6.querySelectorAll('details')].map(e=>e.open)
+ }
+ if(k==='dexmon'){
+ if(mode6!=='dexmon')origin741=mode6==='stage741'?'restore741('+[pg6,tab741,area741]+')':mode6==='bag741'?'bag741()':''
+ if(origin741&&!fr6())return origin741
+ }
+ return b
+}
+function restore741(i,t,z){
+ stage741(i,t,z);dialog6.querySelectorAll('details').forEach((e,j)=>e.open=!!opens741[j]);dialog6.scrollTop=y741
+}
+function capture741(m){
+ let ids=[...new Set(m.flatMap(n=>wildAt7(n).map(q=>q[1]).concat((lg741()?special72(n):pins73(n)).map(q=>q[0]).filter(Boolean))))]
+ return ids.map(id=>B741((a6.got.includes(id)?'✓ ':'')+title(id),'mon6('+id+')')).join('')
+}
+
+let target75=0,lv75=0,enemy75=[],back75=''
+function read75(j,id){
+ let prefix='p7IV_'+j+'_'+id+'_',k=Object.keys(a6.plan||{}).find(k=>k.startsWith(prefix)&&a6.plan[k])
+ let a=k?k.slice(prefix.length).split('_').map(Number):[]
+ return a.length===13&&a.every((n,t)=>Number.isInteger(n)&&n>=0&&n<=(t===0?25:t<=6?31:255))&&sum42(a.slice(7))<=510?a:[0,...Array(6).fill(15),...Array(6).fill(0)]
+}
+function store75(j,id){
+ let e=$('stats75'+j),a=[...e.querySelectorAll('select,input')].map(x=>x.value===''?-1:+x.value)
+ if(!a.every((n,t)=>Number.isInteger(n)&&n>=0&&n<=(t===0?25:t<=6?31:255))||sum42(a.slice(7))>510)return alert('請填整數。IV 0–31，EV 每項 0–255，合計最多 510。')
+ let p=a6.plan??={},q='p7IV_'+j+'_'+id+'_'
+ for(let k in p)if(k.startsWith(q))delete p[k]
+ p[q+a.join('_')]=true;save6();let y=dialog6.scrollTop;lab75();$('stats75'+j).open=true;dialog6.scrollTop=y
+}
+function stat75(i,l,a){return cap42.map((_,k)=>i===292&&!k?1:calc42(i,l,k,a[0],a[k+1]+(a[k+7]>>2)))}
+function sim75(i,l,m,a){
+ let [max,atk,def,spa,spd,spe]=stat75(i,l,a),ab=mon[i][3][0]
+ return {i,l,m,a:ab,max,hp:max,atk:[37,74].includes(ab)?atk*2:atk,def,spa,spd,spe,h:'',s:0}
+}
+function lab75(id,l,m=[]){
+ if(mode6!=='lab75'||!dialog6.open){
+ back75=!dialog6.open?'dialog6.close()':mode6==='stage741'?back741():mode6==='map7'?'returnMap7()':mode6==='boss7'?'boss7()':fr6()?'exit6()':'home6()'
+ }
+ if(id){target75=id;lv75=l;enemy75=m||[]}
+ if(!target75){target75=ho7()?74:95;lv75=ho7()?12:14}
+ let team=team7().map(([i,l,m],j)=>{
+ if(!i)return ''
+ let a=fr6()?null:read75(j,i),nx=Math.min(l+1,100),p=fr6()?get41(j):null
+ let now=p?solve42(i,p,l).ranges:stat75(i,l,a),next=p?solve42(i,p,nx).ranges:stat75(i,nx,a)
+ return '<details id="stats75'+j+'"><summary>'+title(i)+' · Lv.'+l+' → '+nx+'</summary>'+(p?'沿用火紅隊伍設定。':('<select>'+nat42.map((v,k)=>'<option value="'+k+'" '+(a[0]===k?'selected':'')+'>'+v+'</option>').join('')+'</select>'))+'<div class="grid75">'+['能力','現時','預測',...(p?[]:['IV','EV'])].map(t=>'<b>'+t+'</b>').join('')+cap42.map((t,k)=>'<span>'+t+'</span><span>'+now[k]+'</span><span>'+next[k]+'</span>'+(p?'':[1,7].map(b=>'<input aria-label="'+t+(b===1?'IV':'EV')+'" type="number" inputmode="numeric" min="0" max="'+(b===1?31:255)+'" value="'+a[k+b]+'">').join(''))).join('')+'</div>'+(p?'':B741('儲存並重算','store75('+j+','+i+')'))+'</details>'
+ }).join('')
+ show6('lab75','<small>GEN III　/　'+games6[v6]+'</small><h2>對戰分析</h2>對手<select id="enemy75" onchange="lab75(+this.value,lv75)">'+dex.map((d,k)=>'<option value="'+(k+1)+'" '+(target75===k+1?'selected':'')+'>'+d[2]+' · '+d[1]+'</option>').join('')+'</select>Lv. <input style="width:76px" type="number" min="1" max="100" value="'+lv75+'" onchange="lab75(target75,Math.min(100,Math.max(1,parseInt(this.value)||1)),enemy75)">'+B741('管理隊伍','squad7()')+B741('揀首領','boss7()')+'<div id="result75"></div><h3>能力及升級預測</h3>'+team+'<small>假設不進化、EV 不變。火紅沿用隊員資料及推算範圍，其餘版本按隊伍位置及物種保留設定。對手及未設定隊員預設中性、IV 15、EV 0、第一特性。對手按滿血。傷害範圍不計要害，一擊率計一般命中及要害估算。先後按同優先度速度比較。未模擬天氣、徽章、場地、能力階級、雙打及全部特性道具。特殊威力、連擊等部分招式不納入。排名唔代表勝率。</small>',back75)
+ $('result75').innerHTML=rank75()
+ if(fr6())dialog6.querySelectorAll('.grid75').forEach(el=>el.style.gridTemplateColumns='repeat(3,1fr)')
+}
+function rank75(){
+ let v=sim75(target75,lv75,enemy75,[0,...Array(6).fill(15),...Array(6).fill(0)])
+ let list=team7().map(([i,l,m],j)=>{
+ if(!i)return null
+ let u=fr6()?model4(i,get41(j)):sim75(i,l,m,read75(j,i))
+ if(i===292)u.max=u.hp=1
+ let out=dmg4(u,v).filter(r=>r.f>0),danger=dmg4(v,u)[0],best=out[0],first=u.spe>v.spe?1:u.spe===v.spe?.5:0
+ let chance=best&&u.hp>0?best.ko*(1-(1-first)*(danger?.ko||0)):-1
+ return {score:chance<0?-1:chance*10000+first*5+Math.min(100,best.vals[7]*100/v.hp)*best.hit,html:'<h3>'+title(i)+' · Lv.'+l+'</h3>速度 '+u.spe+' / '+v.spe+' · '+(first===1?'我方較快':first?'同速':'對方較快')+(danger?'<p>小心 '+danger.name+' · '+span42(danger.vals)+' HP</p>':'<p>未有可估算嘅對手攻擊</p>')+(!u.hp?'已失去戰鬥能力':out.map((r,k)=>'<p style="color:'+(k?'inherit':'#8ae4c6')+'">'+(k?'':'★ ')+r.name+' ×'+r.f+'<br>'+span42(r.vals)+' HP · 一擊率 '+(r.ko*100).toFixed(1)+'%</p>').join('')||'未有可計算嘅有效攻擊，請檢查配招。')}
+ }).filter(Boolean).sort((a,b)=>b.score-a.score)
+ return '<p>對手 HP '+v.hp+' · '+(enemy75.length?'按已知配招估算反擊':'未設定對手招式，排名只比較進攻及速度')+'</p>'+ (list.map((o,j)=>'<div class="paBox">'+(!j&&o.score>=0?'★ 建議出戰':'')+o.html+'</div>').join('')||'請先加入隊員及攻擊招式。')
 }
 
 net32();page(0);window.started4=true;start6();ready61.then(()=>{redraw64();if(dialog6.open&&mode6==='dex')dex6()})
